@@ -717,7 +717,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .ev-state--now { border-color: #88a479; background: #88a479; color: #fff; }
 .ev-state--soon { color: var(--text); }
 .ev-state--past { color: var(--muted); }
-.ev__poster { margin: 0; background: #f4f4f2; }
+.ev__poster { margin: 0; }   /* 회색 여백 없이 포스터만 */
 .ev__poster img { display: block; width: 100%; height: auto; }
 .ev__poster--empty { aspect-ratio: 3 / 4; }
 .ev__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
