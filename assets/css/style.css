@@ -337,6 +337,8 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px ып
 .acc__body dt { color: var(--muted); }
 .acc__body dd { margin: 0; }
 .acc__body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.acc__hint { margin-left: 4px; font-size: 11px; color: var(--muted); }
+.acc__text { margin: 0 0 18px; font-size: 12.5px; line-height: 1.8; color: var(--mid); }
 .pd-crumb { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 26px var(--side); border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .pd-crumb [aria-current] { color: var(--text); }
 .pd-none { padding: 100px var(--side); text-align: center; }
