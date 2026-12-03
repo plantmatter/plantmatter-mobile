@@ -711,6 +711,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 /* ---------- MATTER 행사 소식 (assets/js/events.js) — 목록 카드 · 상세 ---------- */
 .ev-card__img { aspect-ratio: 420 / 594; }   /* 행사 썸네일은 A2 포스터 비율 (1:√2) */
 .ev-card__img img { object-fit: contain; }   /* 포스터는 자르지 않고 전체가 보이게 */
+.ev-card__img img.is-fill { object-fit: cover; }   /* A 판형에 거의 맞는 포스터는 꽉 채움 (위아래 회색 줄 없음 · events.js) */
 .ev-card.is-past .ev-card__img img { opacity: .7; }
 .ev-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
 .ev-state { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; font-size: 10px; line-height: 1.5; letter-spacing: .04em; }
