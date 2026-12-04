@@ -138,11 +138,18 @@ button, input, select { font: inherit; color: inherit; }
 
 
 
-/* ---------- 하단: © 왼쪽 · 언어 오른쪽 (PC와 같은 구성) ---------- */
-.foot {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 16px var(--side) calc(18px + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+/* ---------- 하단: 약관 링크 · 사업자 정보 (전자상거래법 제10조 · layout.js 의 BIZ) · © 왼쪽 · 언어 오른쪽 (PC와 같은 구성) ---------- */
+.foot { padding: 26px var(--side) calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.foot__links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 12px; font-size: 12px; }
+.foot__links a { color: var(--mid); }
+.foot__links a.is-strong { color: var(--text); font-weight: 500; }   /* 개인정보처리방침은 눈에 띄게 (개인정보 보호법 시행령 제31조) */
+.foot__biz { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; font-size: 10.5px; line-height: 1.8; color: var(--muted); }
+.foot__biz div { display: flex; gap: 5px; min-width: 0; }
+.foot__biz dd { margin: 0; color: var(--mid); word-break: keep-all; overflow-wrap: anywhere; }
+.foot__biz a { color: inherit; }
+.foot__hours { color: var(--muted); }
+.foot__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px;
   font-size: 10px; letter-spacing: .16em; color: var(--muted);
 }
 .foot__lang {
@@ -485,6 +492,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .agree__row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 10px; padding: 8px 0; }
 .agree__view { flex: none; padding: 0; border: 0; background: none; cursor: pointer; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .agree__text { flex: 0 0 100%; margin: 4px 0 2px; padding: 10px 12px; background: #f6f6f4; font-size: 12px; line-height: 1.8; color: var(--mid); white-space: pre-line; }
+.agree__text.agree__full { margin-top: -4px; padding-top: 0; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }   /* 이용약관 · 개인정보처리방침 전문 링크 (요약 바로 아래) */
 .agree__lead { margin-bottom: 6px; font-size: 13px; color: var(--mid); }
 .agree__err { margin: 2px 0 8px; font-size: 12px; color: #b3261e; }
 .agree__err:empty { display: none; }
@@ -825,3 +833,23 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .adm-evp__none { display: grid; place-items: center; width: 96px; aspect-ratio: 3 / 4; background: #f4f4f2; font-size: 11px; color: var(--muted); }
 .adm-evp__hint { margin: 8px 0 22px; }
 @media (max-width: 480px) { .adm-ev { grid-template-columns: 52px minmax(0, 1fr); } .adm-ev__btns { grid-column: 2; } }
+
+/* ---------- 이용약관 · 개인정보처리방침 (/terms/ · /privacy/) ---------- */
+.legal { min-height: 70svh; padding: calc(var(--gnb-h) + 22px) var(--side) 72px; }
+.legal__title { margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; }
+.legal__note { margin: 10px 0 0; font-size: 12px; color: var(--mid); }
+.legal__note:empty { display: none; }
+.legal__meta { margin: 8px 0 22px; font-size: 12px; color: var(--muted); }
+.legal__body { padding-top: 22px; border-top: 1px solid var(--text); font-size: 13px; line-height: 1.8; color: var(--mid); word-break: keep-all; overflow-wrap: anywhere; }
+.legal__body h2 { margin: 30px 0 10px; font-size: 14px; font-weight: 500; color: var(--text); }
+.legal__body h2:first-child { margin-top: 0; }
+.legal__body p { margin: 0 0 8px; }
+.legal__body ol, .legal__body ul { margin: 0 0 10px; padding-left: 1.3em; }
+.legal__body li { margin: 2px 0; }
+.legal__body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.legal__scroll { margin: 8px calc(var(--side) * -1) 12px; padding: 0 var(--side); overflow-x: auto; }   /* 표는 옆으로 밀어서 보기 (페이지는 넓어지지 않음) */
+.legal__body table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 12px; line-height: 1.65; }
+.legal__body th, .legal__body td { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.legal__body th { font-weight: 500; color: var(--text); white-space: nowrap; }
+.legal__body tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.legal__body td:first-child { color: var(--text); }
