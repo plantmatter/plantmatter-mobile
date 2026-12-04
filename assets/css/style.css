@@ -140,9 +140,12 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ---------- 하단 (탬버린즈처럼): 묶음별 링크 · 선 · 사업자 정보 한 줄 (전자상거래법 제10조 · layout.js 의 BIZ) · © 왼쪽 · 언어 오른쪽 ---------- */
 .foot { padding: 36px var(--side) calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.foot__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; padding-bottom: 28px; }
-.foot__col h2 { margin: 0 0 14px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--text); }
-.foot__col ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; font-size: 11px; }
+.foot__cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px 26px; padding-bottom: 26px; }   /* PC처럼 세 묶음 한 줄 · 좁으면 글자가 줄바꿈 (화면이 넓어지지 않게) */
+.foot__col { min-width: 0; word-break: normal; overflow-wrap: anywhere; }   /* 일본어처럼 긴 제목도 좁은 화면에선 줄바꿈 */
+@media (max-width: 399px) { html[lang="ja"] .foot__cols { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 339px) { html[lang="en"] .foot__cols { grid-template-columns: repeat(2, auto); } }   /* 일본어 제목은 길어서 좁은 폰에선 두 칸 */
+.foot__col h2 { margin: 0 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--text); }
+.foot__col ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 11px; }
 .foot__col a { color: var(--mid); }
 .foot__col a.is-strong { color: var(--text); font-weight: 500; }   /* 개인정보처리방침은 눈에 띄게 (개인정보 보호법 시행령 제31조) */
 .foot__legal { padding-top: 20px; border-top: 1px solid var(--line); }
