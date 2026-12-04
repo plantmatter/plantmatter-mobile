@@ -88,6 +88,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
     { id: 'caudex',   name: 'Caudex',         img: '' }
   ];
   window.PM_CATEGORIES = CATEGORIES;
+  window.PM_GALLERY = 'slide';   // 상품 상세 사진 보기 방식 — 모바일: 상품 사진을 옆으로 넘김 (3초마다 저절로 · 점) (product.js) · 'stack' 세로 / 'slide' 옆으로
 
   /* COLLABORATION 하위 항목 — 순서 · 이름 · 메뉴 썸네일(세로 3:4, 없으면 '') · PLANT 분류와 같은 방식
      항목을 더하면 상단 COLLAB 탭 메뉴와 /collaboration/ 페이지 탭에 함께 생깁니다 */
