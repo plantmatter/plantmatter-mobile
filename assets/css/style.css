@@ -362,6 +362,8 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .acc__item summary::-webkit-details-marker { display: none; }
 .acc__chev { width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; transition: transform .25s var(--ease); }
 .acc__item[open] .acc__chev { transform: rotate(90deg); }
+.acc__group { margin: 2px 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--text); }   /* 상세 정보 안의 묶음 제목 (개체 정보 · 재배 정보) */
+.acc__body + .acc__group { margin-top: 4px; }
 .acc__body { display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; margin: 0 0 18px; font-size: 13px; }
 .acc__body dt { color: var(--muted); }
 .acc__body dd { margin: 0; }
