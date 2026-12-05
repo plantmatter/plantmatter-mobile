@@ -119,8 +119,6 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   var collabHere = PM_PATH().indexOf('/collaboration/') === 0 ? ' class="is-here" aria-current="page"' : '';
   var matterHere = PM_PATH().indexOf('/matter/') === 0 || PM_PATH().indexOf('/event/') === 0 ? ' class="is-here" aria-current="page"' : '';   // 행사 상세(/event/)도 MATTER
   var productHere = PM_PATH().indexOf('/products/') === 0 ? ' class="is-here" aria-current="page"' : '';
-  /* MATTER 항목이 없으면 MATTER 탭은 내려오는 메뉴 없이 /matter/ 로 바로 이동 */
-  var matterMenu = MATTERS.length ? ' data-menu="matter" aria-controls="menu-matter" aria-expanded="false"' : '';
   /* 장바구니 아이콘: 담긴 것이 있으면 처음 그릴 때부터 초록 가방 + 숫자 (자세한 확인은 뒤에 cart.js 가 다시 함)
      — 페이지를 옮길 때 검은 가방이 잠깐 보였다가 초록으로 바뀌는 깜빡임 방지 */
   var cartN = 0;
@@ -130,20 +128,28 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   var cartCls = cartN ? ' has-items' : '';
   var cartText = cartN > 99 ? '99+' : cartN ? String(cartN) : '';
 
-  /* marquee: 이름이 칸보다 길면 두 줄로 내려가지 않고 한 줄로 옆으로 흐름 (COLLABORATION 메뉴만 — 아래 setupMarquee) */
-  var megaList = function (items, base, marquee) {
-    return items.map(function (c) {
-      return '        <li><a class="mega__item" href="' + base + '?c=' + c.id + '"><span class="mega__img">' +
-        (c.img ? '<img src="' + c.img + '" alt="" width="720" height="960" loading="lazy">' : '') +
-        '</span><span class="mega__name' + (marquee ? ' is-marquee"><span class="mega__track"><span class="mega__txt">' + c.name + '</span></span>' : '">' + c.name) + '</span></a></li>';
-    }).join('\n');
+  /* ☰ 메뉴 항목 — 하위 항목이 있으면 눌러서 펼침 (VIEW ALL + 하위), 없으면 바로 이동 */
+  var navGroup = function (key, label, base, items, here) {
+    var cls = 'nav__item' + (here ? ' is-here' : '');
+    var cur = here ? ' aria-current="page"' : '';
+    if (!items.length) return '      <li class="nav__row"><a class="' + cls + '" href="' + base + '"' + cur + '>' + label + '</a></li>';
+    return '      <li class="nav__row"><button class="' + cls + '" type="button" data-nav-sub aria-expanded="false" aria-controls="nav-' + key + '">' + label +
+      '<svg class="nav__chev" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>' +
+      '<ul class="nav__sub" id="nav-' + key + '" hidden><li><a href="' + base + '">VIEW ALL</a></li>' +
+      items.map(function (c) { return '<li><a href="' + base + '?c=' + c.id + '">' + c.name + '</a></li>'; }).join('') + '</ul></li>';
   };
-  var megaItems = megaList(CATEGORIES, '/plant/');
-  var collabItems = megaList(COLLABS, '/collaboration/', true);
-  var matterItems = megaList(MATTERS, '/matter/');
-  var productItems = megaList(PRODUCT_LINES, '/products/');
+  var NAV_LIST = [
+    navGroup('plant', 'PLANT', '/plant/', CATEGORIES, plantHere),
+    navGroup('product', 'PRODUCT', '/products/', PRODUCT_LINES, productHere),
+    navGroup('collab', 'COLLAB', '/collaboration/', COLLABS, collabHere),
+    navGroup('matter', 'MATTER', '/matter/', MATTERS, matterHere),
+    navGroup('contact', 'CONTACT', '/contact/', [], contactHere)
+  ].join('\n');
+  /* 로그인했으면 '마이페이지', 아니면 '로그인' (auth.js 의 세션 저장 이름 pm-web-auth) */
+  var signedIn = false;
+  try { signedIn = Boolean(localStorage.getItem('pm-web-auth')); } catch (e) { signedIn = false; }
 
-  var TOP = `  <!-- ───────── 상단 바 ───────── -->
+  var TOP = `  <!-- ───────── 상단 바: 로고 + 장바구니 · 검색 · 메뉴(☰) 한 줄 (애플 · 탬버린즈처럼) ───────── -->
   <header class="gnb">
     <div class="gnb__row">
       <a class="gnb__logo" href="/" aria-label="PLANT MATTER 홈" data-i18n-attr="aria-label: home">
@@ -157,64 +163,12 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
         <button class="icon-btn" type="button" data-search-open aria-label="검색" data-i18n-attr="aria-label: search" aria-controls="search" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         </button>
-        <a class="icon-btn" href="/account/" aria-label="내 정보" data-i18n-attr="aria-label: account">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3-7 8-7s8 2 8 7"/></svg>
-        </a>
+        <button class="icon-btn" type="button" data-nav-open aria-label="주요 메뉴" data-i18n-attr="aria-label: menu" aria-controls="site-nav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h17M3.5 15h17"/></svg>
+        </button>
       </div>
     </div>
-
-    <nav class="gnb__menu" aria-label="주요 메뉴" data-i18n-attr="aria-label: menu">
-      <a href="/plant/" data-label="PLANT" data-menu="plant"${plantHere} aria-controls="menu-plant" aria-expanded="false">PLANT</a>
-      <a href="/products/" data-label="PRODUCT" data-menu="product"${productHere} aria-controls="menu-product" aria-expanded="false">PRODUCT</a>
-      <a href="/collaboration/" data-label="COLLAB" data-menu="collab"${collabHere} aria-controls="menu-collab" aria-expanded="false">COLLAB</a>
-      <a href="/matter/" data-label="MATTER"${matterMenu}${matterHere}>MATTER</a>
-      <a href="/contact/" data-label="CONTACT"${contactHere}>CONTACT</a>
-    </nav>
   </header>
-
-  <!-- ───────── PLANT 탭 아래로 내려오는 메뉴 (분류는 위 CATEGORIES) ───────── -->
-  <div class="mega" id="menu-plant" aria-hidden="true">
-    <div class="mega__panel" aria-label="PLANT">
-      <ul class="mega__list">
-${megaItems}
-      </ul>
-      <a class="mega__all" href="/plant/">VIEW ALL<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></a>
-    </div>
-    <div class="mega__dim" data-menu-close></div>
-  </div>
-
-  <!-- ───────── PRODUCT 탭 아래로 내려오는 메뉴 (항목은 위 PRODUCT_LINES) — PLANT 메뉴와 같은 모양 ───────── -->
-  <div class="mega" id="menu-product" aria-hidden="true">
-    <div class="mega__panel" aria-label="PRODUCT">
-      <ul class="mega__list">
-${productItems}
-      </ul>
-      <a class="mega__all" href="/products/">VIEW ALL<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></a>
-    </div>
-    <div class="mega__dim" data-menu-close></div>
-  </div>
-
-${MATTERS.length ? `  <!-- ───────── MATTER 탭 아래로 내려오는 메뉴 (항목은 위 MATTERS) — PLANT 메뉴와 같은 모양 ───────── -->
-  <div class="mega" id="menu-matter" aria-hidden="true">
-    <div class="mega__panel" aria-label="MATTER">
-      <ul class="mega__list">
-${matterItems}
-      </ul>
-      <a class="mega__all" href="/matter/">VIEW ALL<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></a>
-    </div>
-    <div class="mega__dim" data-menu-close></div>
-  </div>
-` : ''}
-  <!-- ───────── COLLABORATION 탭 아래로 내려오는 메뉴 (항목은 위 COLLABS) — PLANT 메뉴와 같은 모양 ───────── -->
-  <div class="mega" id="menu-collab" aria-hidden="true">
-    <div class="mega__panel" aria-label="COLLAB">
-      <ul class="mega__list">
-${collabItems}
-      </ul>
-      <a class="mega__all" href="/collaboration/">VIEW ALL<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></a>
-    </div>
-    <div class="mega__dim" data-menu-close></div>
-  </div>
 `;
 
   /* ---------- 사업자 정보 — 하단 · 이용약관 · 개인정보처리방침이 함께 씀 (두 사이트 layout.js 에 똑같이) ----------
@@ -276,6 +230,25 @@ ${collabItems}
     + (bizDigits.length === 10 ? ' <a class="foot__check" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=' + bizDigits + '"' + OUT + ' data-i18n="footBizCheck">사업자정보확인</a>' : '')
     + '</p></div>';
 
+  /* ---------- ☰ 메뉴 (화면 전체) — 위: 큰 항목 + 구분선 (탬버린즈) · 아래: 작은 링크 ---------- */
+  var NAV = `  <div class="nav" id="site-nav" role="dialog" aria-modal="true" aria-hidden="true" aria-label="주요 메뉴" data-i18n-attr="aria-label: menu">
+    <div class="nav__top">
+      <button class="icon-btn" type="button" data-nav-close aria-label="닫기" data-i18n-attr="aria-label: close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <ul class="nav__list">
+${NAV_LIST}
+    </ul>
+    <ul class="nav__extra">
+      <li><a href="/account/" data-i18n="${signedIn ? 'myPage' : 'login'}">${signedIn ? '마이페이지' : '로그인'}</a></li>
+      <li><a href="/account/" data-i18n="footOrders">주문 조회</a></li>
+      <li><button type="button" data-lang-open aria-controls="lang-drawer" aria-expanded="false" data-i18n="langTitle">언어 설정</button></li>
+      ${BIZ.instagram ? '<li><a href="https://www.instagram.com/' + encodeURIComponent(BIZ.instagram) + '/" target="_blank" rel="noopener" data-i18n="footInstagram">인스타그램</a></li>' : ''}
+    </ul>
+  </div>
+`;
+
   var BOTTOM = `  <footer class="foot">
     ${FOOT_INFO}
     <div class="foot__bar">
@@ -328,66 +301,9 @@ ${collabItems}
   <div class="toast" role="status" aria-live="polite"></div>
 `;
 
-  /* COLLABORATION 메뉴의 긴 이름: 칸에 다 들어가면 그대로, 넘치면 한쪽(왼쪽)으로만 계속 흐름 —
-     뒤에 같은 이름을 하나 더 이어 붙여 끊김 없이 돌고, 한 바퀴마다 처음 자리에서 잠깐 멈춤
-     PC(마우스) 는 그 이름에 마우스를 올렸을 때만, 모바일(터치) 은 메뉴가 열려 있는 동안 항상.
-     '동작 줄이기' 설정이면 움직이지 않고 끝을 … 으로 줄임 (style.css) */
-  function setupMarquee() {
-    var hover = window.matchMedia('(hover: hover)').matches;
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var menu = document.getElementById('menu-collab');
-    if (!menu || !Element.prototype.animate) return;
-    var boxes = Array.prototype.slice.call(menu.querySelectorAll('.mega__name.is-marquee'));
-    var runs = boxes.map(function (box) {
-      var track = box.querySelector('.mega__track');
-      var txt = track.querySelector('.mega__txt');
-      var anim = null;
-      var over = function () { return txt.offsetWidth - box.clientWidth; };
-      var stop = function () { if (anim) { anim.cancel(); anim = null; } };
-      var start = function () {
-        if (over() <= 1 || reduce.matches || anim) return;
-        var dup = track.querySelector('.mega__dup');
-        if (!dup) {                                    // 이어 붙는 두 번째 이름 (읽어 주기에서는 숨김)
-          dup = txt.cloneNode(true);
-          dup.classList.add('mega__dup');
-          dup.setAttribute('aria-hidden', 'true');
-          track.appendChild(dup);
-        }
-        var d = dup.offsetLeft - txt.offsetLeft;       // 이름 하나 + 사이 간격 = 한 바퀴
-        var wait = hover ? 400 : 1400;                 // 한 바퀴마다 처음 자리에서 멈춤 (마우스는 짧게)
-        var slide = d / 30 * 1000;                     // 1초에 30px 정도
-        var total = wait + slide;
-        anim = track.animate([
-          { transform: 'translateX(0)', offset: 0 },
-          { transform: 'translateX(0)', offset: wait / total },
-          { transform: 'translateX(' + (-d) + 'px)', offset: 1 }
-        ], { duration: total, iterations: Infinity });
-      };
-      var link = box.closest('.mega__item');
-      if (hover) {
-        link.addEventListener('mouseenter', start);
-        link.addEventListener('mouseleave', stop);
-        link.addEventListener('focus', start);
-        link.addEventListener('blur', stop);
-      }
-      return { start: start, stop: stop };
-    });
-    /* 모바일: 메뉴가 열리면 흐르기 시작, 닫히면 멈춤 */
-    if (!hover) {
-      var sync = function () { runs.forEach(function (r) { if (menu.classList.contains('is-open')) r.start(); else r.stop(); }); };
-      new MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['class'] });
-    }
-    /* 글꼴이 늦게 들어오거나 화면 크기가 바뀌면 길이를 다시 잼 */
-    var restart = function () { runs.forEach(function (r) { r.stop(); }); if (!hover && menu.classList.contains('is-open')) runs.forEach(function (r) { r.start(); }); };
-    window.addEventListener('resize', restart);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(restart);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMarquee);
-  else setTimeout(setupMarquee, 0);
-
   function insertHere(html) { document.currentScript.insertAdjacentHTML('afterend', html); }
   window.PM_LAYOUT = {
-    top: function () { insertHere(TOP); },
+    top: function () { insertHere(TOP + NAV); },
     bottom: function () {
       insertHere(BOTTOM);
       /* 이용약관 · 개인정보처리방침 본문의 사업자 정보 칸 채우기 */

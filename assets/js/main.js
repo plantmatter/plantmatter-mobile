@@ -20,7 +20,7 @@
   /* 검색창·언어 창·장바구니·메뉴가 열려 있을 때 뒤 화면 스크롤 막기 */
   const lockScroll = () => {
     const open = search.classList.contains('is-open') || Boolean(document.querySelector('.drawer.is-open'))
-      || Boolean(document.querySelector('.mega.is-open'));
+      || Boolean(document.querySelector('.mega.is-open')) || Boolean(document.querySelector('.nav.is-open'));
     root.style.overflow = open ? 'hidden' : '';
   };
 
@@ -82,6 +82,34 @@
     });
   });
   document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setMenu(null)));
+
+  /* ---------- ☰ 메뉴 (화면 전체) — 하위 항목이 있는 줄은 눌러서 펼침 ---------- */
+  const nav = document.getElementById('site-nav');
+  const navOpen = document.querySelector('[data-nav-open]');
+  const setNav = (open, focus = true) => {
+    if (!nav) return;
+    nav.classList.toggle('is-open', open);
+    nav.setAttribute('aria-hidden', String(!open));
+    if (navOpen) navOpen.setAttribute('aria-expanded', String(open));
+    lockScroll();
+    if (!focus) return;
+    if (open) nav.querySelector('[data-nav-close]').focus({ preventScroll: true });
+    else if (navOpen) navOpen.focus({ preventScroll: true });
+  };
+  if (nav && navOpen) {
+    navOpen.addEventListener('click', () => setNav(true));
+    nav.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => setNav(false)));
+    nav.addEventListener('click', (e) => {
+      const sub = e.target.closest('[data-nav-sub]');
+      if (sub) {
+        const on = sub.getAttribute('aria-expanded') !== 'true';
+        sub.setAttribute('aria-expanded', String(on));
+        document.getElementById(sub.getAttribute('aria-controls')).hidden = !on;
+        return;
+      }
+      if (e.target.closest('a, [data-lang-open]')) setNav(false, false);   // 페이지 이동 · 언어 창으로 넘어갈 때 메뉴 닫기
+    });
+  }
 
   /* ---------- 상단 탭: 화면보다 길면 옆으로 밀 수 있고, 가려진 탭이 있는 쪽 끝을 흐리게 ----------
      지금 페이지의 탭(예: CONTACT)이 화면 밖이면 처음부터 보이도록 그만큼 밀어 둠 */
@@ -177,17 +205,22 @@
 
   /* ---------- 언어 설정 창 ---------- */
   const drawer = document.getElementById('lang-drawer');
-  const drawerOpen = document.querySelector('[data-lang-open]');
+  const drawerOpeners = document.querySelectorAll('[data-lang-open]');   // 하단 'VIEW IN KOREAN' · ☰ 메뉴의 '언어 설정'
+  let drawerOpen = drawerOpeners[drawerOpeners.length - 1];
   const langSelect = document.getElementById('lang-select');
   const setDrawer = (open) => {
     drawer.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', String(!open));
-    drawerOpen.setAttribute('aria-expanded', String(open));
+    drawerOpeners.forEach((b) => b.setAttribute('aria-expanded', String(open)));
     lockScroll();
     if (open) langSelect.value = lang;
     else drawerOpen.focus();
   };
-  drawerOpen.addEventListener('click', () => { setMenu(null); setDrawer(true); });
+  drawerOpeners.forEach((b) => b.addEventListener('click', () => {
+    drawerOpen = b.closest('.nav') ? (navOpen || b) : b;   // 닫으면 연 자리로 (메뉴에서 열었으면 ☰ 버튼)
+    setMenu(null);
+    setDrawer(true);
+  }));
   drawer.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', () => setDrawer(false)));
   document.getElementById('lang-form').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -197,8 +230,9 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (openMenu) setMenu(null);
-    else if (drawer.classList.contains('is-open')) setDrawer(false);
+    if (drawer.classList.contains('is-open')) setDrawer(false);
+    else if (nav && nav.classList.contains('is-open')) setNav(false);
+    else if (openMenu) setMenu(null);
     else if (search.classList.contains('is-open')) setSearch(false);
   });
 
@@ -207,7 +241,7 @@
     t,
     getLang: () => lang,
     onLang: (fn) => langListeners.push(fn),
-    closeMenu: () => setMenu(null),
+    closeMenu: () => { setMenu(null); if (nav && nav.classList.contains('is-open')) setNav(false, false); },
     closeSearch: () => { if (search.classList.contains('is-open')) setSearch(false); },
     toast: showToast,
     lockScroll,   // 장바구니(cart.js)가 열고 닫을 때 부름
@@ -216,6 +250,13 @@
   /* ---------- 홈 사진 슬라이드 (자동으로 넘어감) ---------- */
   const SLIDE_INTERVAL = 6000;   /* 한 장이 머무는 시간 (밀리초) */
   const hero = document.querySelector('.hero');
+  /* 홈: 상단 바는 영상 위에 투명하게 얹히고, 영상을 지나 내리면 흰 바탕 (style.css .gnb.is-solid) */
+  if (hero && gnb) {
+    const solid = () => gnb.classList.toggle('is-solid', window.scrollY > hero.offsetHeight - gnb.offsetHeight - 1);
+    window.addEventListener('scroll', solid, { passive: true });
+    window.addEventListener('resize', solid);
+    solid();
+  }
   const track = hero && hero.querySelector('.slides__track');
   if (track) {
     const bars = [...hero.querySelectorAll('.bar')];
