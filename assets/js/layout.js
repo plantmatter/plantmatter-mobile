@@ -164,7 +164,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         </button>
         <button class="icon-btn" type="button" data-nav-open aria-label="주요 메뉴" data-i18n-attr="aria-label: menu" aria-controls="site-nav" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9h17M3.5 15h17"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
         </button>
       </div>
     </div>
