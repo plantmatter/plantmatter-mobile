@@ -202,7 +202,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   var bizBit = function (key, label, value, html, wrap) { return value ? '<span class="foot__bi' + (wrap ? ' is-wrap' : '') + '">' + (key ? '<span data-i18n="' + key + '">' + label + '</span>: ' : '') + (html || escH(value)) + '</span>' : ''; };
   var FOOT_INFO = '<div class="foot__cols">'
     + footCol('footColCs', '고객서비스', [
-      footLink('footOrders', '주문 조회', '/account/'),
+      footLink('footOrders', '주문 조회', '/account/#orders'),
       footLink('footReturns', '교환 및 반품', '/terms/#refund'),
       footLink('footB2B', '도매 문의', '/contact/?c=b2b'),
       footLink('footCollab', '협업 제안', '/contact/?c=collab')
@@ -242,7 +242,7 @@ ${NAV_LIST}
     </ul>
     <ul class="nav__extra">
       <li><a href="/account/" data-i18n="${signedIn ? 'myPage' : 'login'}">${signedIn ? '마이페이지' : '로그인'}</a></li>
-      <li><a href="/account/" data-i18n="footOrders">주문 조회</a></li>
+      <li><a href="/account/#orders" data-i18n="footOrders">주문 조회</a></li>
       <li><button type="button" data-lang-open aria-controls="lang-drawer" aria-expanded="false" data-i18n="langTitle">언어 설정</button></li>
       ${BIZ.instagram ? '<li><a href="https://www.instagram.com/' + encodeURIComponent(BIZ.instagram) + '/" target="_blank" rel="noopener" data-i18n="footInstagram">인스타그램</a></li>' : ''}
     </ul>
