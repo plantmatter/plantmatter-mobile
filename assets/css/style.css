@@ -510,6 +510,36 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .my .auth__err { margin: 0 0 10px; }
 .my__pad > .btn-line { width: 100%; }
 .my__empty { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+/* 마이페이지 맨 위: 주문내역/배송현황 (탬버린즈처럼) — 상태 탭(.pill) · 주문 카드 · 비었을 때 '쇼핑하러 가기' (account.js) */
+.ords { margin-bottom: 44px; }
+.ords + .my__sec { border-top-color: var(--text); }
+.ords__title { margin: 0 0 14px; font-size: 16px; font-weight: 500; line-height: 1.4; letter-spacing: .02em; }
+.ords__filter .pill { border: 0; cursor: pointer; font-family: inherit; font-weight: 300; }
+.ords__filter { margin: 0 calc(var(--side) * -1); }   /* .pills 의 좌우 여백(목록 페이지용)만큼 당겨 글과 왼쪽 끝을 맞춤 · 넘치면 옆으로 밀기 */
+.ords__msg { margin: 48px 0; text-align: center; font-size: 14px; color: var(--muted); }
+.ords__empty { padding: 60px 0 12px; text-align: center; }
+.ords__empty p { margin: 0 0 26px; font-size: 14px; color: var(--text); }
+.ords__empty .btn-buy { width: 100%; }
+.ords__list { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.ord { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.ord__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.ord__date { font-size: 14px; color: var(--text); }
+.ord__test { padding: 1px 6px; border: 1px solid var(--line); font-size: 10px; letter-spacing: .08em; }
+.ord__st { margin-left: auto; font-size: 13px; color: var(--text); }
+.ord__st.is-waiting { color: #b3561b; }
+.ord__st.is-canceled { color: var(--muted); }
+.ord__items { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ord__item { display: flex; align-items: center; gap: 16px; }
+.ord__img { flex: none; display: block; width: 56px; aspect-ratio: 3 / 4; overflow: hidden; background: #f4f4f2; }
+.ord__img img { width: 100%; height: 100%; object-fit: cover; }
+.ord__text { display: grid; gap: 3px; min-width: 0; font-size: 14px; }
+.ord__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ord__meta { font-size: 12px; color: var(--muted); }
+.ord__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: 16px; font-size: 13px; }
+.ord__sum b { font-weight: 500; }
+.ord__ship { color: var(--muted); }
+.ord__receipt { font-size: 12px; color: var(--mid); text-decoration: underline; text-underline-offset: 3px; }
+.ord__bank { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--mid); }
 .my__foot { padding-top: 22px; border-top: 1px solid var(--line); }
 .my__foot .btn-line { width: 100%; }
 
