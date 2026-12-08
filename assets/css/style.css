@@ -133,17 +133,14 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 
 /* ---------- 하단 (탬버린즈처럼): 묶음별 링크 · 선 · 사업자 정보 한 줄 (전자상거래법 제10조 · layout.js 의 BIZ) · © 왼쪽 · 언어 오른쪽 ---------- */
 .foot { padding: 36px var(--side) calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.foot__cols { margin: -12px 0 0; }   /* 세 묶음 세로로 · 하나씩 접었다 폈다 (사장님 지시 2026-12 · layout.js footCol) */
-.foot__col { border-bottom: 1px solid var(--line); }
-.foot__col summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.foot__cols { margin: -6px 0 22px; }   /* 세 묶음 세로로 · 제목을 누르면 접었다 폈다 · 탬버린즈처럼 줄 · 화살표 없이 (사장님 지시 2026-12 · layout.js footCol) */
+.foot__col summary { display: block; padding: 13px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .foot__col summary::-webkit-details-marker { display: none; }
 .foot__col h2 { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--text); }
-.foot__chev { flex: none; width: 10px; height: 6px; fill: none; stroke: var(--mid); stroke-width: 1.2; transition: transform .2s; }
-.foot__col[open] .foot__chev { transform: rotate(180deg); }
-.foot__col ul { display: grid; gap: 9px; margin: 0; padding: 0 0 16px; list-style: none; font-size: 11px; }
+.foot__col ul { display: grid; gap: 9px; margin: 0; padding: 2px 0 12px; list-style: none; font-size: 11px; }
 .foot__col a { color: var(--mid); }
 .foot__col a.is-strong { color: var(--text); font-weight: 500; }   /* 개인정보처리방침은 눈에 띄게 (개인정보 보호법 시행령 제31조) */
-.foot__legal { padding-top: 20px; }   /* 위 묶음들의 아래 선이 구분선 */
+.foot__legal { margin: 0 calc(-1 * var(--side)); padding: 20px var(--side) 0; border-top: 1px solid var(--line); }   /* 사업자 정보 위 구분선만 화면 끝까지 (탬버린즈처럼) */
 .foot__biz { margin: 0; font-size: 10px; line-height: 1.8; color: var(--mid); word-break: keep-all; overflow-wrap: anywhere; }
 .foot__sep { color: var(--muted); }
 .foot__bi { white-space: nowrap; }   /* 전화번호 · 신고번호가 '-' 에서 끊기지 않게 — 줄바꿈은 '|' 사이에서만 */

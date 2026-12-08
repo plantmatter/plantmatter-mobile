@@ -193,10 +193,10 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   };
   var escH = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   /* 탬버린즈처럼: 위 — 묶음별 링크 (고객서비스 · 법적 고지 · 소셜 미디어) / 아래 — 사업자 정보 한 줄 ('|' 로 구분) + 사업자정보확인 */
-  /* 모바일: 세 묶음을 세로로 쌓고 하나씩 접었다 폈다 (사장님 지시 2026-12 · <details> — 처음엔 모두 접힘) */
+  /* 모바일: 세 묶음을 세로로 쌓고 하나씩 접었다 폈다 (사장님 지시 2026-12 · <details> — 처음엔 모두 접힘 · 탬버린즈처럼 줄 · 화살표 없이 제목만) */
   var footCol = function (key, title, links) {
     links = links.filter(Boolean);
-    return links.length ? '<details class="foot__col"><summary><h2 data-i18n="' + key + '">' + title + '</h2><svg class="foot__chev" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></summary><ul>' + links.join('') + '</ul></details>' : '';
+    return links.length ? '<details class="foot__col"><summary><h2 data-i18n="' + key + '">' + title + '</h2></summary><ul>' + links.join('') + '</ul></details>' : '';
   };
   var footLink = function (key, label, href, extra) { return '<li><a href="' + href + '"' + (extra || '') + ' data-i18n="' + key + '">' + label + '</a></li>'; };
   var OUT = ' target="_blank" rel="noopener"';
