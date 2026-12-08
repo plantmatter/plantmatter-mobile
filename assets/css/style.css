@@ -501,6 +501,12 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 /* 마이페이지 (탬버린즈처럼) — 모바일: 메뉴 목록이 먼저, 누르면 그 칸만 + '‹ 마이페이지' (account.js · 주소 끝 #orders · #info · #address · #password) */
 .acct:has(> .my:not([hidden])) { padding-top: calc(var(--gnb-h) + 22px); }   /* = CONTACT · 목록 페이지 위쪽 여백 */
 .my.is-menu .my-main, .my:not(.is-menu) .my-nav { display: none; }
+.my { overflow-x: clip; }   /* 칸을 바꿀 때 옆으로 밀리는 내용이 가로 스크롤을 만들지 않게 */
+/* 마이페이지 칸을 바꿀 때 (account.js showPanel) — 제품 상세에서 옆 식물로 넘어갈 때와 같은 느낌:
+   나가는 칸은 누른 반대쪽으로 살짝 밀리며 사라지고, 새 칸은 누른 쪽에서 들어옴 · --my-dir: 1 / -1 */
+.my [data-my-panel], .my .my-nav { transition: opacity .34s var(--ease), transform .48s var(--ease); }
+.my .my-out { opacity: 0; transform: translateX(calc(var(--my-dir, 1) * -28px)); transition-duration: .2s; transition-timing-function: ease-in; }
+.my .my-in { opacity: 0; transform: translateX(calc(var(--my-dir, 1) * 28px)); transition: none; }
 .my-nav__title { margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; }   /* = .ct__title · .list__title */
 .my__hello { margin-top: 8px; font-size: 13px; color: var(--mid); }
 .my-nav__group { margin-top: 34px; }
