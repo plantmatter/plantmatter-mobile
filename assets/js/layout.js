@@ -89,6 +89,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   ];
   window.PM_CATEGORIES = CATEGORIES;
   window.PM_GALLERY = 'slide';   // 상품 상세 사진 보기 방식 — 모바일: 상품 사진을 옆으로 넘김 (3초마다 저절로 · 점) (product.js) · 'stack' 세로 / 'slide' 옆으로
+  window.PM_MAIN_TALL = false;  // 상품 상세 첫 사진(대표) 틀 — 모바일: 1:1 (사장님 지시 2026-12 · 3:4 대표 사진은 가운데를 잘라 보임 · product.js)
 
   /* COLLABORATION 하위 항목 — 순서 · 이름 · 메뉴 썸네일(세로 3:4, 없으면 '') · PLANT 분류와 같은 방식
      항목을 더하면 상단 COLLAB 탭 메뉴와 /collaboration/ 페이지 탭에 함께 생깁니다 */
@@ -192,9 +193,10 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   };
   var escH = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   /* 탬버린즈처럼: 위 — 묶음별 링크 (고객서비스 · 법적 고지 · 소셜 미디어) / 아래 — 사업자 정보 한 줄 ('|' 로 구분) + 사업자정보확인 */
+  /* 모바일: 세 묶음을 세로로 쌓고 하나씩 접었다 폈다 (사장님 지시 2026-12 · <details> — 처음엔 모두 접힘) */
   var footCol = function (key, title, links) {
     links = links.filter(Boolean);
-    return links.length ? '<section class="foot__col"><h2 data-i18n="' + key + '">' + title + '</h2><ul>' + links.join('') + '</ul></section>' : '';
+    return links.length ? '<details class="foot__col"><summary><h2 data-i18n="' + key + '">' + title + '</h2><svg class="foot__chev" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></summary><ul>' + links.join('') + '</ul></details>' : '';
   };
   var footLink = function (key, label, href, extra) { return '<li><a href="' + href + '"' + (extra || '') + ' data-i18n="' + key + '">' + label + '</a></li>'; };
   var OUT = ' target="_blank" rel="noopener"';

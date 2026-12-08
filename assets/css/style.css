@@ -133,15 +133,17 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 
 /* ---------- 하단 (탬버린즈처럼): 묶음별 링크 · 선 · 사업자 정보 한 줄 (전자상거래법 제10조 · layout.js 의 BIZ) · © 왼쪽 · 언어 오른쪽 ---------- */
 .foot { padding: 36px var(--side) calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
-.foot__cols { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 22px 26px; padding-bottom: 26px; }   /* PC처럼 세 묶음 한 줄 · 좁으면 글자가 줄바꿈 (화면이 넓어지지 않게) */
-.foot__col { min-width: 0; word-break: normal; overflow-wrap: anywhere; }   /* 일본어처럼 긴 제목도 좁은 화면에선 줄바꿈 */
-@media (max-width: 399px) { html[lang="ja"] .foot__cols { grid-template-columns: repeat(2, auto); } }
-@media (max-width: 339px) { html[lang="en"] .foot__cols { grid-template-columns: repeat(2, auto); } }   /* 일본어 제목은 길어서 좁은 폰에선 두 칸 */
-.foot__col h2 { margin: 0 0 10px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--text); }
-.foot__col ul { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; font-size: 11px; }
+.foot__cols { margin: -12px 0 0; }   /* 세 묶음 세로로 · 하나씩 접었다 폈다 (사장님 지시 2026-12 · layout.js footCol) */
+.foot__col { border-bottom: 1px solid var(--line); }
+.foot__col summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.foot__col summary::-webkit-details-marker { display: none; }
+.foot__col h2 { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--text); }
+.foot__chev { flex: none; width: 10px; height: 6px; fill: none; stroke: var(--mid); stroke-width: 1.2; transition: transform .2s; }
+.foot__col[open] .foot__chev { transform: rotate(180deg); }
+.foot__col ul { display: grid; gap: 9px; margin: 0; padding: 0 0 16px; list-style: none; font-size: 11px; }
 .foot__col a { color: var(--mid); }
 .foot__col a.is-strong { color: var(--text); font-weight: 500; }   /* 개인정보처리방침은 눈에 띄게 (개인정보 보호법 시행령 제31조) */
-.foot__legal { padding-top: 20px; border-top: 1px solid var(--line); }
+.foot__legal { padding-top: 20px; }   /* 위 묶음들의 아래 선이 구분선 */
 .foot__biz { margin: 0; font-size: 10px; line-height: 1.8; color: var(--mid); word-break: keep-all; overflow-wrap: anywhere; }
 .foot__sep { color: var(--muted); }
 .foot__bi { white-space: nowrap; }   /* 전화번호 · 신고번호가 '-' 에서 끊기지 않게 — 줄바꿈은 '|' 사이에서만 */
@@ -264,7 +266,7 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .pd__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(23, 23, 23, 0) 68%, rgba(23, 23, 23, .055) 100%); }
 .pd__img img { width: 100%; height: 100%; object-fit: cover; }
 .pd__img.is-wide { aspect-ratio: 16 / 9; }   /* 가로 사진은 제 비율로 (product.js) */
-.pd__img.is-main { aspect-ratio: 3 / 4; }   /* 식물 대표 사진(첫 장)은 세로 3:4 · 가로는 1:1 사진과 같게 (사장님 지시 2026-12 · product.js) */
+.pd__img.is-main { aspect-ratio: 3 / 4; }   /* 대표 사진(첫 장)은 세로 3:4 · 가로는 1:1 사진과 같게 — PC 만 · 모든 제품 (사장님 지시 2026-12 · product.js MAIN_TALL) */
 .pd__img.is-tone::after { background: rgba(23, 23, 23, .055); }   /* 둘째 장부터: 첫 장 그라데이션이 끝나는 회색 톤 그대로 (흰 배경 → 같은 회색) */
 /* 사진 옆으로 넘기기 (product.js GALLERY = 'slide') — 같은 3:4 틀 · 3초마다 저절로 · 사진 위 점 (.pd-dot) */
 .pd__media.is-slide { display: block; }
@@ -274,7 +276,7 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .pd-gal__track > .pd__img { flex: 0 0 100%; width: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .pd__media.is-slide .pd__img.is-wide { aspect-ratio: 1 / 1; }
 .pd__media.is-slide .pd__img.is-wide img { object-fit: contain; }
-.pd__media.is-slide.is-tall .pd__img { aspect-ratio: 3 / 4; }   /* 식물: 넘길 때 높이가 안 바뀌게 모두 대표 사진의 3:4 틀 */
+.pd__media.is-slide.is-tall .pd__img { aspect-ratio: 3 / 4; }   /* 대표가 3:4 인 사이트(MAIN_TALL)에서 넘길 때 높이가 안 바뀌게 모두 3:4 틀 (지금 모바일은 모두 1:1 이라 안 씀) */
 .pd__media.is-slide.is-tall .pd__img:not(.is-main) { background: #fff; }
 .pd__media.is-slide.is-tall .pd__img:not(.is-main) img { object-fit: contain; }   /* 1:1 · 가로 사진은 잘리지 않고 가로 가득 · 위아래는 흰 배경 (사진 배경과 이어짐) */
 .pd__img.is-tone { background: #fff; }   /* 가로 사진 위아래 여백도 흰색 + 톤 = 같은 회색 */
