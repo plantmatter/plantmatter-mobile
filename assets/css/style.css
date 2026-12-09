@@ -47,7 +47,8 @@ button, input, select { font: inherit; color: inherit; }
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .gnb__row { height: 58px; display: flex; align-items: center; justify-content: space-between; }
-.gnb__logo img { width: var(--logo-w); height: auto; }
+.gnb__logo { color: inherit; }
+.gnb__mark { display: block; width: var(--logo-w); height: auto; aspect-ratio: 2084 / 164; fill: currentColor; fill-opacity: .86; }   /* 로고 SVG (layout.js WORDMARK) — 원래 PNG 와 같은 86% 진하기 */
 .gnb__util { display: flex; margin-right: -9px; }
 
 .icon-btn {
@@ -60,10 +61,8 @@ button, input, select { font: inherit; color: inherit; }
    영상을 지나 아래로 내리면 다른 페이지처럼 흰 바탕 (main.js 가 .gnb 에 .is-solid) */
 .gnb { transition: background-color .38s var(--ease), color .6s var(--ease); }
 .gnb .icon-btn { color: inherit; }
-.gnb__logo img { transition: filter .6s var(--ease); }
 body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .is-hero-dark .gnb:not(.is-solid) { color: #fff; }
-.is-hero-dark .gnb:not(.is-solid) .gnb__logo img { filter: brightness(0) invert(1); }
 .is-hero-dark .gnb:not(.is-solid) .icon-cart.has-items .bag__body { fill: currentColor; }
 
 /* ---------- ☰ 메뉴 (화면 전체) — 위: 큰 항목 + 구분선 (탬버린즈) · 아래: 작은 링크 (layout.js NAV · main.js setNav) ---------- */
@@ -103,8 +102,8 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 }
 .slide { flex: 0 0 100%; height: 100%; margin: 0; }
 .slide picture, .slide img { display: block; width: 100%; height: 100%; }
-.slide img { object-fit: cover; object-position: var(--fx, 50%) 50%; }
-.slide video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 50%; }   /* 영상 칸 (사진과 같게 꽉 채움) */
+.slide img { object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%); }   /* --fx 좌우 · --fy 위아래 (index.html 의 칸마다) */
+.slide video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%); }   /* 영상 칸 (사진과 같게 꽉 채움) */
 @keyframes hero-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* 아래쪽 가는 막대: 지금 사진이 머무는 시간만큼 채워짐 · 누르면 그 사진으로

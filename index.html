@@ -56,16 +56,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://qssrtzvipwvxcfszxomo.supabase.co" crossorigin>   <!-- 제품 목록(Supabase)을 빨리 읽도록 미리 연결 -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,700&family=Noto+Sans+KR:wght@300;700&family=Noto+Sans+JP:wght@300;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261209t">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261209u">
 </head>
 <body>
   <!-- 상단 바 · PLANT 메뉴 (공통: assets/js/layout.js) -->
-  <script src="/assets/js/layout.js?v=20261209t"></script>
+  <script src="/assets/js/layout.js?v=20261209u"></script>
   <script>PM_LAYOUT.top()</script>
 
   <!-- ───────── 홈 ───────── -->
   <!-- 사진 바꾸기: assets/img/hero/ 의 hero-1~4 (.jpg, .webp)를 같은 이름으로 교체. 첫 칸 영상은 assets/video/ (소리 없는 MP4) + 첫 장면 사진(poster).
        --fx 는 휴대폰처럼 좁은 화면에서 사진의 어느 쪽을 가운데로 둘지(0%=왼쪽, 100%=오른쪽)
+       --fy 는 화면이 사진보다 넓을 때(폴드 펼친 화면 등) 위아래 중 어디를 남길지(0%=위, 100%=아래) · THICHI 칸: 사진 속 글씨가 좁은 화면(폴드 접은 화면)에서 왼쪽이, 넓은 화면에서 아래가 잘리지 않게 --fx 20% · --fy 100%
        넘어가는 간격은 assets/js/main.js 의 SLIDE_INTERVAL -->
   <main class="hero" aria-roledescription="carousel" aria-label="PLANT MATTER">
     <h1 class="sr-only" data-i18n="title">PLANT MATTER 플랜트매터</h1>
@@ -98,7 +99,7 @@
           </picture>
         </figure>
         <!-- 모바일 전용 세로 사진(2:3, hero-4-m). data-tone="dark": 어두운 사진 — 이 사진이 보이는 동안 PC 위쪽 메뉴를 흰색으로 (assets/js/main.js) -->
-        <figure class="slide" style="--fx: 50%" data-tone="dark" aria-roledescription="slide" aria-label="5 / 5">
+        <figure class="slide" style="--fx: 20%; --fy: 100%" data-tone="dark" aria-roledescription="slide" aria-label="5 / 5">
           <!-- 사진을 누르면 THICHI 페이지로 (모바일은 '제품 보기' 글씨 없이 사진 전체가 링크) -->
           <a class="slide__hit" href="/collaboration/?c=thichi-yuiitsumuni" aria-label="제품 보기" data-i18n-attr="aria-label: viewProduct">
             <picture>
@@ -121,10 +122,10 @@
   <!-- 하단 · 검색 · 언어 창 (공통: assets/js/layout.js) -->
   <script>PM_LAYOUT.bottom()</script>
 
-  <script src="/assets/js/i18n.js?v=20261209t" defer></script>
-  <script src="/assets/js/main.js?v=20261209t" defer></script>
-  <script src="/assets/js/products.js?v=20261209t" defer></script>
-  <script src="/assets/js/shop.js?v=20261209t" defer></script>
-  <script src="/assets/js/cart.js?v=20261209t" defer></script>
+  <script src="/assets/js/i18n.js?v=20261209u" defer></script>
+  <script src="/assets/js/main.js?v=20261209u" defer></script>
+  <script src="/assets/js/products.js?v=20261209u" defer></script>
+  <script src="/assets/js/shop.js?v=20261209u" defer></script>
+  <script src="/assets/js/cart.js?v=20261209u" defer></script>
 </body>
 </html>
