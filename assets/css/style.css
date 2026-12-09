@@ -1075,6 +1075,8 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
 .ev__dl dt { color: var(--muted); }
 .ev__dl dd { margin: 0; }
 .ev__map { margin-left: 6px; white-space: nowrap; font-size: 12px; color: var(--mid); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ev__venue { color: inherit; text-decoration: underline; text-decoration-color: #b5b5b2; text-underline-offset: 4px; text-decoration-thickness: 1px; }   /* 장소 글자 = 지도 링크 (events.js · PM_VENUE_LINK) */
+.ev__venue:active { text-decoration-color: currentColor; }
 .ev__actions { display: grid; gap: 8px; margin: 24px 0 32px; }
 .ev__actions .btn-buy, .ev__actions .btn-line { width: 100%; }
 
