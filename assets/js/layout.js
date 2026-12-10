@@ -116,6 +116,37 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   ];
   window.PM_MATTERS = MATTERS;
 
+  /* 하위 카테고리 (사장님 지시 2026-12-10) — 관리자 페이지(/admin/) 각 탭에서 추가 · 이름 · 메뉴 사진 · 순서 · 삭제 (DB site_categories · supabase/web32)
+     위 목록은 처음 열 때 · DB 를 못 읽을 때 쓰는 기본값. 지난번에 읽은 목록(pm-cats)이 있으면 그것으로 먼저 그리고,
+     products.js 가 DB 를 새로 읽어 바뀐 것이 있으면 PM_SET_CATEGORIES 로 목록 · 메뉴를 다시 그림 (목록 배열은 그대로 두고 내용만 바꿈) */
+  var CAT_LISTS = { plant: CATEGORIES, product: PRODUCT_LINES, collab: COLLABS, matter: MATTERS };
+  var escC = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var putCats = function (rows) {
+    if (!rows || !rows.length) return false;
+    Object.keys(CAT_LISTS).forEach(function (k) {
+      var list = CAT_LISTS[k];
+      var next = rows.filter(function (r) { return r && r.kind === k && r.id && r.name; })
+        .sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); })
+        .map(function (r) {
+          var c = { id: String(r.id), name: String(r.name), img: String(r.img || '') };
+          if (k === 'matter') c.match = String(r.match || r.name);
+          return c;
+        });
+      list.length = 0;
+      Array.prototype.push.apply(list, next);
+    });
+    return true;
+  };
+  try { var savedCats = JSON.parse(localStorage.getItem('pm-cats') || 'null'); if (savedCats && savedCats.rows) putCats(savedCats.rows); } catch (e) { /* 기본값 */ }
+  var catsShown = JSON.stringify(CAT_LISTS);
+  var redrawCats = null;   // 메뉴를 다시 그리는 함수 (아래 · 사이트마다 다름)
+  window.PM_SET_CATEGORIES = function (rows) {
+    if (!putCats(rows)) return;
+    try { localStorage.setItem('pm-cats', JSON.stringify({ rows: rows })); } catch (e) { /* 없음 */ }
+    var now = JSON.stringify(CAT_LISTS);
+    if (now !== catsShown) { catsShown = now; if (redrawCats) redrawCats(); }
+  };
+
   var plantHere = PM_PATH().indexOf('/plant/') === 0 ? ' class="is-here" aria-current="page"' : '';
   var contactHere = PM_PATH().indexOf('/contact/') === 0 ? ' class="is-here" aria-current="page"' : '';
   var collabHere = PM_PATH().indexOf('/collaboration/') === 0 ? ' class="is-here" aria-current="page"' : '';
@@ -131,6 +162,14 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   var cartText = cartN > 99 ? '99+' : cartN ? String(cartN) : '';
 
   /* ☰ 메뉴 항목 — 하위 항목이 있으면 눌러서 펼침 (VIEW ALL + 하위), 없으면 바로 이동 */
+  var navSubItems = function (base, items) { return items.map(function (c) { return '<li><a href="' + base + '?c=' + escC(c.id) + '">' + escC(c.name) + '</a></li>'; }).join(''); };
+  /* 하위 카테고리가 바뀌면 (PM_SET_CATEGORIES) ☰ 메뉴의 펼침 목록을 다시 그림 */
+  redrawCats = function () {
+    [['plant', CATEGORIES, '/plant/'], ['product', PRODUCT_LINES, '/products/'], ['collab', COLLABS, '/collaboration/'], ['matter', MATTERS, '/matter/']].forEach(function (m) {
+      var ul = document.getElementById('nav-' + m[0]);
+      if (ul) ul.innerHTML = '<li><a href="' + m[2] + '">VIEW ALL</a></li>' + navSubItems(m[2], m[1]);
+    });
+  };
   var navGroup = function (key, label, base, items, here) {
     var cls = 'nav__item' + (here ? ' is-here' : '');
     var cur = here ? ' aria-current="page"' : '';
@@ -138,7 +177,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
     return '      <li class="nav__row"><button class="' + cls + '" type="button" data-nav-sub aria-expanded="false" aria-controls="nav-' + key + '">' + label +
       '<svg class="nav__chev" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>' +
       '<ul class="nav__sub" id="nav-' + key + '" hidden><li><a href="' + base + '">VIEW ALL</a></li>' +
-      items.map(function (c) { return '<li><a href="' + base + '?c=' + c.id + '">' + c.name + '</a></li>'; }).join('') + '</ul></li>';
+      navSubItems(base, items) + '</ul></li>';
   };
   var NAV_LIST = [
     navGroup('plant', 'PLANT', '/plant/', CATEGORIES, plantHere),
