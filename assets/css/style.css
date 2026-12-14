@@ -1386,3 +1386,10 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
 
 /* MATTER 썸네일은 A2 포스터 비율 (1:√2 · 사장님 지시 2026-12-14) — 행사 상세의 회차 줄 · 관리자 MATTER 행사 목록 · 포스터 칸 (다른 메뉴는 3:4 그대로) */
 .ev-sib .pd-sib__img, .adm-ev__img, .adm-evp__item, .adm-evp__none { aspect-ratio: 420 / 594; }
+
+/* '판매 중인 상품만 보기' (사장님 지시 2026-12-14 · shop.js mountSaleToggle) — 개수 줄 오른쪽에 작은 체크 */
+.list__tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 0; padding: 0 var(--side); }
+.list__tools .list__count { order: -1; margin: 0; padding: 0; }
+.list__sale { margin: 0; gap: 7px; font-size: 11px; letter-spacing: .04em; color: var(--mid); white-space: nowrap; }
+.list__sale .check__box { width: 14px; height: 14px; }
+.list__sale input:checked + .check__box::after { width: 7px; height: 4px; }
