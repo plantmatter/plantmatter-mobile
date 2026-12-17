@@ -106,7 +106,7 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .slides { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; animation: hero-in 1.4s var(--ease) both; }
 .slides__track {
   display: flex; height: 100%;
-  transition: transform 1.1s cubic-bezier(.65, 0, .35, 1);   /* 천천히 출발 → 천천히 멈춤 */
+  transition: transform .75s cubic-bezier(.65, 0, .35, 1);   /* 천천히 출발 → 천천히 멈춤 · 모바일은 PC(1.1s)보다 빠르게 넘어감 (사장님 지시 2026-12-17) */
   will-change: transform;
 }
 .slide { flex: 0 0 100%; height: 100%; margin: 0; }
@@ -235,6 +235,9 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .card__sci { display: block; margin-top: 1px; font-size: 11px; color: var(--muted); }
 .card__sci i { font-style: italic; }
 .card__price { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .02em; }
+/* 영어 · 일본어 화면 = 환율로 바꾼 금액(올림 · shop.js fx · 사장님 지시 2026-12-17) — 결제 화면에는 실제로 결제되는 원화 금액 줄 + 안내 */
+.co-sum__krw dt, .co-sum__krw dd { font-size: 13px; color: var(--mid); }
+.co-sum__fx { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: var(--muted); }
 .card__note { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .02em; color: var(--muted); }
 .card__tag { display: block; margin: 0 0 3px; font-size: 10px; line-height: 1.5; letter-spacing: .14em; }   /* 이름 위 작은 글씨: NEW(초록 · 새 식물 3일) · SOLD OUT(회색) — 사장님 지시 2026-12-14 */
 .card__tag--new { color: #5f7d52; }
