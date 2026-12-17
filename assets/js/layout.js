@@ -191,31 +191,50 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   var cartCls = cartN ? ' has-items' : '';
   var cartText = cartN > 99 ? '99+' : cartN ? String(cartN) : '';
 
-  /* ☰ 메뉴 항목 — 하위 항목이 있으면 눌러서 펼침 (VIEW ALL + 하위), 없으면 바로 이동 */
-  var navSubItems = function (base, items) { return items.map(function (c) { return '<li><a href="' + base + '?c=' + escC(c.id) + '">' + escC(c.name) + '</a></li>'; }).join(''); };
-  /* 하위 카테고리가 바뀌면 (PM_SET_CATEGORIES) ☰ 메뉴의 펼침 목록을 다시 그림 */
+  /* ☰ 메뉴 = 왼쪽 탭 + 오른쪽 사진 (사장님 지시 2026-12-18 · 시안 5 — 쇼핑 앱 카테고리 화면처럼)
+     왼쪽: PLANT · PRODUCT · COLLAB · MATTER 탭 + CONTACT 링크 / 오른쪽: 고른 탭의 '전체 보기' + 하위 항목 사진 2칸 (main.js 가 탭을 바꿈)
+     사진은 메뉴를 열 때 불러옴 (data-src → src · PM_NAV_FILL) — 메뉴를 안 여는 페이지에서는 메뉴 사진을 받지 않음 */
+  var NAV_ARROW = '<svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>';
+  var navCards = function (key, base, items) {
+    return items.map(function (c) {
+      var th = 'nav__th' + (key === 'matter' ? ' nav__th--matter' : '') + (c.img ? '' : ' nav__th--none');
+      return '<li><a class="nav__card" href="' + base + '?c=' + encodeURIComponent(c.id) + '"><span class="' + th + '">' +
+        (c.img ? '<img data-src="' + escC(c.img) + '" alt="" loading="lazy" decoding="async">' : '') +
+        '</span><span class="nav__name">' + escC(c.name) + '</span></a></li>';
+    }).join('');
+  };
+  var NAV_TABS = [
+    ['plant', 'PLANT', '/plant/', CATEGORIES, plantHere],
+    ['product', 'PRODUCT', '/products/', PRODUCT_LINES, productHere],
+    ['collab', 'COLLAB', '/collaboration/', COLLABS, collabHere],
+    ['matter', 'MATTER', '/matter/', MATTERS, matterHere]
+  ];
+  /* 처음 열리는 탭 = 지금 보고 있는 메뉴 (없으면 PLANT) */
+  var navOn = 'plant';
+  NAV_TABS.forEach(function (m) { if (m[4]) navOn = m[0]; });
+  var NAV_SIDE = NAV_TABS.map(function (m) {
+    var on = m[0] === navOn;
+    return '        <button class="nav__tab' + (m[4] ? ' is-here' : '') + '" type="button" role="tab" id="nav-tab-' + m[0] + '" data-nav-tab aria-controls="nav-' + m[0] + '" aria-selected="' + on + '"' + (on ? '' : ' tabindex="-1"') + '>' + m[1] + '</button>';
+  }).join('\n');
+  var NAV_PANES = NAV_TABS.map(function (m) {
+    return '      <div class="nav__pane" id="nav-' + m[0] + '" role="tabpanel" aria-labelledby="nav-tab-' + m[0] + '"' + (m[0] === navOn ? '' : ' hidden') + '>' +
+      '<a class="nav__all" href="' + m[2] + '"' + (m[4] ? ' aria-current="page"' : '') + '><span>' + m[1] + ' <span data-i18n="ordShowAll">전체 보기</span></span>' + NAV_ARROW + '</a>' +
+      '<ul class="nav__grid">' + navCards(m[0], m[2], m[3]) + '</ul></div>';
+  }).join('\n');
+  /* 메뉴가 열려 있으면 사진을 불러옴 (main.js 가 메뉴를 열 때 · 하위 목록을 다시 그렸을 때) — 숨은 탭의 사진은 loading=lazy 라 그 탭을 열 때 받음 */
+  window.PM_NAV_FILL = function () {
+    var nav = document.getElementById('site-nav');
+    if (!nav || !nav.classList.contains('is-open')) return;
+    Array.prototype.forEach.call(nav.querySelectorAll('img[data-src]'), function (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); });
+  };
+  /* 하위 카테고리가 바뀌면 (PM_SET_CATEGORIES) ☰ 메뉴의 사진 칸을 다시 그림 */
   redrawCats = function () {
-    [['plant', CATEGORIES, '/plant/'], ['product', PRODUCT_LINES, '/products/'], ['collab', COLLABS, '/collaboration/'], ['matter', MATTERS, '/matter/']].forEach(function (m) {
-      var ul = document.getElementById('nav-' + m[0]);
-      if (ul) ul.innerHTML = '<li><a href="' + m[2] + '">VIEW ALL</a></li>' + navSubItems(m[2], m[1]);
+    NAV_TABS.forEach(function (m) {
+      var ul = document.querySelector('#nav-' + m[0] + ' .nav__grid');
+      if (ul) ul.innerHTML = navCards(m[0], m[2], m[3]);
     });
+    window.PM_NAV_FILL();
   };
-  var navGroup = function (key, label, base, items, here) {
-    var cls = 'nav__item' + (here ? ' is-here' : '');
-    var cur = here ? ' aria-current="page"' : '';
-    if (!items.length) return '      <li class="nav__row"><a class="' + cls + '" href="' + base + '"' + cur + '>' + label + '</a></li>';
-    return '      <li class="nav__row"><button class="' + cls + '" type="button" data-nav-sub aria-expanded="false" aria-controls="nav-' + key + '">' + label +
-      '<svg class="nav__chev" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg></button>' +
-      '<ul class="nav__sub" id="nav-' + key + '" hidden><li><a href="' + base + '">VIEW ALL</a></li>' +
-      navSubItems(base, items) + '</ul></li>';
-  };
-  var NAV_LIST = [
-    navGroup('plant', 'PLANT', '/plant/', CATEGORIES, plantHere),
-    navGroup('product', 'PRODUCT', '/products/', PRODUCT_LINES, productHere),
-    navGroup('collab', 'COLLAB', '/collaboration/', COLLABS, collabHere),
-    navGroup('matter', 'MATTER', '/matter/', MATTERS, matterHere),
-    navGroup('contact', 'CONTACT', '/contact/', [], contactHere)
-  ].join('\n');
   /* 로그인했으면 '마이페이지', 아니면 '로그인' (auth.js 의 세션 저장 이름 pm-web-auth) */
   var signedIn = false;
   try { signedIn = Boolean(localStorage.getItem('pm-web-auth')); } catch (e) { signedIn = false; }
@@ -317,16 +336,23 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
     + (bizDigits.length === 10 ? ' <a class="foot__check" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=' + bizDigits + '"' + OUT + ' data-i18n="footBizCheck">사업자정보확인</a>' : '')
     + '</p></div>';
 
-  /* ---------- ☰ 메뉴 (화면 전체) — 위: 큰 항목 + 구분선 (탬버린즈) · 아래: 작은 링크 ---------- */
+  /* ---------- ☰ 메뉴 (화면 전체) — 위: 로고 · 닫기 / 가운데: 왼쪽 탭 + 오른쪽 사진 (시안 5) / 아래: 작은 링크 한 줄 ---------- */
   var NAV = `  <div class="nav" id="site-nav" role="dialog" aria-modal="true" aria-hidden="true" aria-label="주요 메뉴" data-i18n-attr="aria-label: menu">
     <div class="nav__top">
+      <a class="nav__logo" href="/" aria-label="PLANT MATTER 홈" data-i18n-attr="aria-label: home">${WORDMARK}</a>
       <button class="icon-btn" type="button" data-nav-close aria-label="닫기" data-i18n-attr="aria-label: close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
-    <ul class="nav__list">
-${NAV_LIST}
-    </ul>
+    <div class="nav__split">
+      <div class="nav__side">
+        <div role="tablist" aria-orientation="vertical">
+${NAV_SIDE}
+        </div>
+        <a class="nav__tab${contactHere ? ' is-here' : ''}" href="/contact/"${contactHere ? ' aria-current="page"' : ''}>CONTACT</a>
+      </div>
+${NAV_PANES}
+    </div>
     <ul class="nav__extra">
       <li><a href="/account/" data-i18n="${signedIn ? 'myPage' : 'login'}">${signedIn ? '마이페이지' : '로그인'}</a></li>
       <li><a href="${ordersHref()}" data-orders-link data-i18n="footOrders">주문 조회</a></li>

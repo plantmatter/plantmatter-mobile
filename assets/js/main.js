@@ -83,7 +83,7 @@
   });
   document.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => setMenu(null)));
 
-  /* ---------- ☰ 메뉴 (화면 전체) — 하위 항목이 있는 줄은 눌러서 펼침 ---------- */
+  /* ---------- ☰ 메뉴 (화면 전체) — 왼쪽 탭을 누르면 오른쪽에 그 메뉴의 사진 칸 (layout.js NAV · 시안 5) ---------- */
   const nav = document.getElementById('site-nav');
   const navOpen = document.querySelector('[data-nav-open]');
   const setNav = (open, focus = true) => {
@@ -92,6 +92,7 @@
     nav.setAttribute('aria-hidden', String(!open));
     if (navOpen) navOpen.setAttribute('aria-expanded', String(open));
     lockScroll();
+    if (open && window.PM_NAV_FILL) window.PM_NAV_FILL();   // 메뉴 사진은 처음 열 때 불러옴
     if (!focus) return;
     if (open) nav.querySelector('[data-nav-close]').focus({ preventScroll: true });
     else if (navOpen) navOpen.focus({ preventScroll: true });
@@ -99,15 +100,31 @@
   if (nav && navOpen) {
     navOpen.addEventListener('click', () => setNav(true));
     nav.querySelectorAll('[data-nav-close]').forEach((el) => el.addEventListener('click', () => setNav(false)));
+    const navTabs = [...nav.querySelectorAll('[data-nav-tab]')];
+    const showTab = (tab, focus) => {
+      navTabs.forEach((b) => {
+        const on = b === tab;
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+        const pane = document.getElementById(b.getAttribute('aria-controls'));
+        if (pane) pane.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
     nav.addEventListener('click', (e) => {
-      const sub = e.target.closest('[data-nav-sub]');
-      if (sub) {
-        const on = sub.getAttribute('aria-expanded') !== 'true';
-        sub.setAttribute('aria-expanded', String(on));
-        document.getElementById(sub.getAttribute('aria-controls')).hidden = !on;
-        return;
-      }
+      const tab = e.target.closest('[data-nav-tab]');
+      if (tab) { showTab(tab); return; }
       if (e.target.closest('a, [data-lang-open]')) setNav(false, false);   // 페이지 이동 · 언어 창으로 넘어갈 때 메뉴 닫기
+    });
+    /* 탭 줄에서 ↑ ↓ · Home · End 로 옮겨 다님 (세로 탭) */
+    nav.addEventListener('keydown', (e) => {
+      const tab = e.target.closest('[data-nav-tab]');
+      if (!tab) return;
+      const i = navTabs.indexOf(tab);
+      const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: navTabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      showTab(navTabs[(to + navTabs.length) % navTabs.length], true);
     });
   }
 
