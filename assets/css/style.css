@@ -1504,3 +1504,83 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 /* 비밀번호 변경 — [비밀번호 변경] 버튼은 마지막 칸 선과 40px 띄움 (사장님 지시 2026-12-18 "너무 타이트해") */
 .my-main [data-my-panel="password"] .my__pad { padding-top: 24px; }
 .my-main [data-my-panel="password"] .my__pad > .btn-buy { margin-top: 40px; }
+
+/* ---------- 모바일 한 가지 문법 — 버튼 · 입력 칸 · 제목 (사장님 지시 2026-12-18 · 모바일 전반 정리 ①) ----------
+   마이페이지 시안 B · 계정정보 세 칸에서 정한 모양을 사이트 전체에: 버튼은 모두 둥글게 · 입력 칸은 아래 선만 · 긴 글 칸은 옅은 둥근 테두리
+   · 화면 제목은 왼쪽 · 같은 크기 (26px) — 관리자 페이지(/admin/ · body.page-adm)의 입력 칸은 그대로 */
+.btn-buy, .btn-line, .btn-solid, .ord__cancel, .file__btn, .co__test { border-radius: 999px; }
+.co-pay__opt span { border-radius: 999px; }
+.qty__val, input.qty__val { border-radius: 999px; }
+body:not(.page-adm) :is(.field input, .co-pts__field input, .pd-rs__input) { height: 46px; padding-left: 0; padding-right: 0; border: 0; border-bottom: 1px solid #d6d6d6; border-radius: 0; background: transparent; }
+body:not(.page-adm) :is(.field input, .co-pts__field input, .pd-rs__input):focus { border-bottom-color: var(--text); }
+body:not(.page-adm) .field.is-invalid input { border-bottom-color: #b3261e; }
+body:not(.page-adm) .field input[readonly] { border-bottom-color: #ececec; background: transparent; color: var(--mid); }
+body:not(.page-adm) .co-pts__field input { padding-right: 26px; }
+body:not(.page-adm) .co-pts__field input:disabled { border-bottom-color: #ececec; background: transparent; }
+body:not(.page-adm) .co-pts__field span { right: 0; }
+body:not(.page-adm) .pw input { padding-right: 44px; }
+body:not(.page-adm) .pw__toggle { width: 40px; height: 46px; justify-items: end; }
+body:not(.page-adm) .field .select select { height: 46px; padding: 0 28px 0 0; border: 0; border-bottom: 1px solid #d6d6d6; border-radius: 0; background: transparent; }
+body:not(.page-adm) .field .select select:focus, body:not(.page-adm) .field .select select:focus-visible { box-shadow: none; border-bottom-color: var(--text); }
+body:not(.page-adm) .field.is-invalid .select select { border-bottom-color: #b3261e; }
+body:not(.page-adm) .field .select__chev { right: 2px; }
+body:not(.page-adm) .file { padding-left: 0; border: 0; border-bottom: 1px solid #d6d6d6; background: transparent; }
+body:not(.page-adm) .file:focus-within { border-bottom-color: var(--text); }
+body:not(.page-adm) .field.is-invalid .file { border-bottom-color: #b3261e; }
+body:not(.page-adm) :is(.field textarea, .inq__form textarea, .olk-cx__f textarea) { padding: 14px; border: 1px solid #e2e2e2; border-radius: 12px; background: #fff; }
+body:not(.page-adm) :is(.field textarea, .inq__form textarea, .olk-cx__f textarea):focus { border-color: var(--text); }
+body:not(.page-adm) .field.is-invalid textarea { border-color: #b3261e; }
+/* 동의 칸: 상자 대신 위아래 얇은 선 */
+body:not(.page-adm) .agree { padding: 6px 0 2px; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+body:not(.page-adm) .agree.is-invalid { border-top-color: #b3261e; border-bottom-color: #b3261e; }
+/* 남은 네모 상자는 모서리만 부드럽게 */
+.pd-rs, .ws-done, .olk-cx { border-radius: 14px; }
+/* 제목: 로그인 · 회원가입 · 비밀번호 찾기 · 비회원 주문 조회 · 결제 = 목록 · CONTACT · 공지사항과 같은 왼쪽 26px */
+.auth__title, .co__title { margin-bottom: 28px; font-size: 26px; font-weight: 500; line-height: 1.2; text-align: left; }
+.co__title { margin-bottom: 0; }
+.auth__text { text-align: left; }
+.olk-tabs { display: block; max-width: none; margin: 0 0 28px; }
+.olk-tabs__tab { display: block; height: auto; border: 0; font-size: 26px; font-weight: 500; line-height: 1.2; color: var(--text); text-align: left; }
+/* 상품 · 행사 화면 위치 표시: 맨 아래 가운데 두 줄 → 이름 위 왼쪽 작은 한 줄 (product.js · events.js 가 .is-top 으로 옮김 · layout.js PM_CRUMB_TOP · 모바일 전반 정리 ⑤) */
+.pd-crumb.is-top { flex-wrap: nowrap; justify-content: flex-start; gap: 6px; margin: 0 0 10px; padding: 0; border: 0; overflow: hidden; font-size: 11px; letter-spacing: .04em; white-space: nowrap; }
+.pd-crumb.is-top > * { flex: none; }
+.pd-crumb.is-top [aria-current] { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* 하단: 사업자 정보 6줄을 '플랜트매터 (PLANT MATTER) 사업자 정보 ⌄' 한 줄로 접고 누르면 펼침 · 묶음 줄 간격 좁게 (layout.js foot__bizd · 모바일 전반 정리 ②)
+   법으로 보여야 하는 정보(전자상거래법 제10조)라 지우지 않고 접기만 — 사업자정보확인 링크도 그 안에 */
+.foot { padding-top: 24px; }
+.foot__cols { margin: -4px 0 14px; }
+.foot__col summary { padding: 9px 0; }
+.foot__legal { padding-top: 16px; }
+.foot__bizd > summary { display: inline-flex; align-items: center; gap: 7px; padding: 2px 0 4px; cursor: pointer; list-style: none; font-size: 11px; color: var(--mid); -webkit-tap-highlight-color: transparent; }
+.foot__bizd > summary::-webkit-details-marker { display: none; }
+.foot__bizd > summary::after { content: ""; width: 5px; height: 5px; margin: -3px 0 0 1px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); transition: transform .2s; }
+.foot__bizd[open] > summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.foot__bizd .foot__biz { padding-top: 8px; }
+.foot__bar { margin-top: 16px; }
+/* 검색 화면: 닫기 = ☰ 메뉴와 같은 X · 검색어가 없을 때 분류 바로가기 + 새로 들어온 식물 3개 (main.js renderBrowse · 모바일 전반 정리 ③) */
+.search__close.icon-btn { margin-right: -9px; padding: 0; letter-spacing: 0; }
+.search__browse { max-height: calc(100svh - 200px - env(safe-area-inset-top)); margin-top: 4px; padding-bottom: 24px; overflow-y: auto; }
+.search__h { margin: 0 0 12px; font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+.search__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.search__chips .pill { flex: none; }
+.search__new { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.search__new a { display: block; color: var(--text); }
+.search__img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #f4f4f2; }
+.search__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(23, 23, 23, 0) 68%, rgba(23, 23, 23, .055) 100%); }
+.search__img.is-plain::after { content: none; }
+.search__img img { width: 100%; height: 100%; object-fit: cover; }
+.search__name { display: block; margin-top: 7px; font-size: 12px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+:root:lang(ja) :is(.search__name, .gd-sum) { word-break: normal; line-break: strict; }   /* 일본어는 keep-all 을 풀어 줌 (위 lang(ja) 규칙과 같게) */
+/* 배송 · 교환 · 환불 안내 (/guide/): 맨 위 '한눈에' 네 줄 + 항목은 눌러서 펼침 (guide/index.html details.gd · 모바일 전반 정리 ④) */
+.gd-sum { margin: 0 0 22px; padding: 16px 18px 14px; border-radius: 14px; background: #f5f5f3; font-size: 13px; line-height: 1.75; color: var(--mid); word-break: keep-all; overflow-wrap: anywhere; }
+.gd-sum__h { margin: 0 0 6px; font-size: 12px; font-weight: 500; letter-spacing: .04em; color: var(--text); }
+.gd-sum ul { margin: 0; padding-left: 1.1em; }
+.gd-sum li { margin: 2px 0; }
+.legal__body.gd-list { padding-top: 0; }
+.gd { border-bottom: 1px solid var(--line); }
+.gd > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.gd > summary::-webkit-details-marker { display: none; }
+.gd > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -5px 4px 0 0; border-right: 1.2px solid var(--text); border-bottom: 1.2px solid var(--text); transform: rotate(45deg); transition: transform .25s; }
+.gd[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.legal__body .gd > summary h2 { margin: 0; font-size: 15px; font-weight: 400; line-height: 1.4; color: var(--text); }
+.gd__body { padding: 0 0 20px; }

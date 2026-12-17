@@ -157,7 +157,7 @@
     if (open) input.focus({ preventScroll: true });   // 누르는 순간 바로 (아이폰 키보드), 화면은 흔들리지 않게
     else { input.value = ''; showResults(''); input.blur(); }
   };
-  searchOpen.addEventListener('click', () => { setMenu(null); setSearch(true); });
+  searchOpen.addEventListener('click', () => { setMenu(null); renderBrowse(); setSearch(true); });
   search.querySelector('[data-search-close]').addEventListener('click', () => setSearch(false));
   /* 등록된 식물(products.js) 중 이름(한·영·일)이나 학명이 맞는 것을 입력하는 동안 바로 보여줌.
      띄어쓰기·따옴표는 무시 ('무룽라야' → 무룽 라야) */
@@ -170,8 +170,28 @@
     return (window.PM_PRODUCTS || []).filter((p) =>
       [p.id, ...Object.values(p.name || {}), (p.sci || []).join(' '), (p.sciName || []).join(' '), p.sub || '', p.code || '', ...Object.values(p.origin || {})].some((v) => norm(v).includes(nq)));
   };
+  /* 검색어가 없을 때 아래에 보이는 것 (사장님 지시 2026-12-18 · 모바일 전반 정리 ③)
+     분류 바로가기 = PLANT · PRODUCT · COLLAB 하위 분류 (layout.js 목록 — 관리자에서 바꾸면 따라 바뀜)
+     새로 들어온 식물 = 최근 올린 식물 3개 (판매 중인 것 먼저 · products.js 가 최근 순으로 줌) */
+  const browseEl = search.querySelector('[data-search-browse]');
+  const renderBrowse = () => {
+    if (!browseEl) return;
+    const S = window.PM_SHOP;
+    const chips = [['/plant/', window.PM_CATEGORIES], ['/products/', window.PM_PRODUCT_LINES], ['/collaboration/', window.PM_COLLABS]]
+      .flatMap(([base, list]) => (list || []).map((c) => `<a class="pill" href="${base}?c=${encodeURIComponent(c.id)}">${escHtml(c.name)}</a>`));
+    const plants = (window.PM_PRODUCTS || []).filter((p) => p.category && (!S || S.category(p.category)))
+      .sort((a, b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0));
+    const fresh = [...(S ? plants.filter(S.onSale) : []), ...plants].filter((p, i, all) => all.indexOf(p) === i).slice(0, 3);
+    browseEl.innerHTML = (chips.length ? `<p class="search__h">${escHtml(t('searchBrowse'))}</p><div class="search__chips">${chips.join('')}</div>` : '')
+      + (fresh.length ? `<p class="search__h">${escHtml(t('searchNew'))}</p><ul class="search__new">${fresh.map((p) => {
+        const name = S ? S.nameOf(p, lang) : (p.name && (p.name[lang] || p.name.ko)) || p.id;
+        return `<li><a href="/product/?id=${encodeURIComponent(p.id)}"><span class="search__img${p.plain ? ' is-plain' : ''}"><img src="${escHtml(p.image)}" alt="" width="750" height="1000" loading="lazy"></span>`
+          + `<span class="search__name">${S ? S.nameHtml(name) : escHtml(name)}</span></a></li>`;
+      }).join('')}</ul>` : '');
+  };
   const showResults = (q, submitted = false) => {
     const query = q.trim();
+    if (browseEl) browseEl.hidden = Boolean(query);
     if (!query) {
       resultsEl.innerHTML = '';
       msg.textContent = submitted ? t('searchEmpty') : '';
@@ -195,7 +215,8 @@
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => showResults(input.value), 120);
   });
-  langListeners.push(() => { if (search.classList.contains('is-open')) showResults(input.value); });
+  langListeners.push(() => { renderBrowse(); if (search.classList.contains('is-open')) showResults(input.value); });
+  (window.PM_PRODUCTS_READY || Promise.resolve()).then(renderBrowse, () => {});   // 제품 목록을 다 읽은 뒤 한 번 더 (처음 열 때 아직 못 읽었을 수 있음)
   search.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
     clearTimeout(searchTimer);

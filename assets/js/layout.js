@@ -120,6 +120,8 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   window.PM_GALLERY = 'slide';   // 상품 상세 사진 보기 방식 — 모바일: 상품 사진을 옆으로 넘김 (3초마다 저절로 · 점) (product.js) · 'stack' 세로 / 'slide' 옆으로
   window.PM_ORIGIN_MAP = false;  // 상품 화면 원산지 지도 모양 — 모바일: 안 보임 (사장님 지시 2026-12-18 · product.js) · PC 는 true
   window.PM_MAIN_TALL = false;  // 상품 상세 첫 사진(대표) 틀 — 모바일: 1:1 (사장님 지시 2026-12 · 3:4 대표 사진은 가운데를 잘라 보임 · product.js)
+  window.PM_FIXED_TITLE = true;  // 목록 · CONTACT 제목 = 메뉴 이름(PLANT · PRODUCT · COLLAB · MATTER · CONTACT) 그대로, 고른 분류는 아래 탭으로만 — 모바일 (사장님 지시 2026-12-18 · plant.js · group.js · contact.js) · PC 는 false (제목이 분류 이름)
+  window.PM_CRUMB_TOP = true;    // 상품 · 행사 화면 위치 표시(HOME / PLANT / …)를 이름 위 작은 한 줄로 — 모바일 (사장님 지시 2026-12-18 · product.js · events.js) · PC 는 false (맨 아래)
   window.PM_VENUE_LINK = true;  // 행사 정보 '장소' — 모바일: '지도 보기' 대신 장소 글자 자체가 지도 링크 (사장님 지시 2026-12 · events.js) · PC 는 false(지도 보기)
 
   /* COLLABORATION 하위 항목 — 순서 · 이름 · 메뉴 썸네일(세로 3:4, 없으면 '') · PLANT 분류와 같은 방식
@@ -302,7 +304,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
       BIZ.instagram ? footLink('footInstagram', '인스타그램', 'https://www.instagram.com/' + encodeURIComponent(BIZ.instagram) + '/', OUT) : '',
       BIZ.kakao ? footLink('footKakao', '카카오톡', BIZ.kakao, OUT) : ''
     ])
-    + '</div>\n    <div class="foot__legal"><p class="foot__biz">'
+    + '</div>\n    <div class="foot__legal"><details class="foot__bizd"><summary>' + escH(BIZ.name) + ' <span data-i18n="footBizInfo">사업자 정보</span></summary><p class="foot__biz">'   // 사업자 정보는 한 줄로 접어 두고 누르면 펼침 (사장님 지시 2026-12-18 · 모바일 전반 정리 ②)
     + [
       bizBit('', '', BIZ.name),
       bizBit('footBizNo', '사업자등록번호', BIZ.bizNo),
@@ -315,7 +317,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
       bizBit('footMailOrder', '통신판매업신고', BIZ.mailOrderNo)
     ].filter(Boolean).join('<span class="foot__sep" aria-hidden="true"> | </span>')
     + (bizDigits.length === 10 ? ' <a class="foot__check" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=' + bizDigits + '"' + OUT + ' data-i18n="footBizCheck">사업자정보확인</a>' : '')
-    + '</p></div>';
+    + '</p></details></div>';
 
   /* ---------- ☰ 메뉴 (화면 전체) — 위: 큰 항목 + 구분선 (탬버린즈) · 아래: 작은 링크 ---------- */
   var NAV = `  <div class="nav" id="site-nav" role="dialog" aria-modal="true" aria-hidden="true" aria-label="주요 메뉴" data-i18n-attr="aria-label: menu">
@@ -347,7 +349,9 @@ ${NAV_LIST}
   <!-- ───────── 검색 ───────── -->
   <div class="search" id="search" aria-hidden="true" role="dialog" aria-modal="true" aria-label="검색" data-i18n-attr="aria-label: search">
     <div class="search__top">
-      <button class="search__close" type="button" data-search-close>CLOSE</button>
+      <button class="icon-btn search__close" type="button" data-search-close aria-label="닫기" data-i18n-attr="aria-label: close">   <!-- ☰ 메뉴 · 장바구니와 같은 X (사장님 지시 2026-12-18 · 예전 'CLOSE' 글씨) -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
     </div>
     <form class="search__form" role="search">
       <label class="sr-only" for="search-input" data-i18n="searchLabel">검색어</label>
@@ -358,6 +362,7 @@ ${NAV_LIST}
     </form>
     <p class="search__msg" aria-live="polite"></p>
     <ul class="search__results"></ul>
+    <div class="search__browse" data-search-browse></div>   <!-- 검색어가 없을 때: 분류 바로가기 · 새로 들어온 식물 (main.js · 사장님 지시 2026-12-18) -->
   </div>
 
   <!-- ───────── 언어 설정 (오른쪽에서 열리는 창) ───────── -->
