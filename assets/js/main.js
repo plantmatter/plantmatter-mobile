@@ -248,7 +248,7 @@
   };
 
   /* ---------- 홈 사진 슬라이드 (자동으로 넘어감) ---------- */
-  const SLIDE_INTERVAL = 4000;   /* 한 장이 머무는 시간 (밀리초) · 모바일은 PC(6000)보다 빠르게 4초 (사장님 지시 2026-12) */
+  const SLIDE_INTERVAL = 6000;   /* 한 장이 머무는 시간 (밀리초) · PC 와 같음 (넘어가는 움직임만 모바일이 빠름 — style.css .slides__track) */
   const hero = document.querySelector('.hero');
   /* 홈: 상단 바는 영상 위에 투명하게 얹히고, 영상을 지나 내리면 흰 바탕 (style.css .gnb.is-solid) */
   if (hero && gnb) {
@@ -307,7 +307,7 @@
       if (busy || target === index) return;
       busy = true;
       clearTimeout(busyTimer);
-      busyTimer = setTimeout(() => { busy = false; }, 1400);
+      busyTimer = setTimeout(() => { busy = false; }, 1000);   /* 넘어가는 시간(.75s)보다 조금 길게 */
       if (target < 0) { setPos(count, false); target = count - 1; }   /* 첫 장에서 뒤로: 복사본 위치로 옮긴 뒤 이동 */
       index = target;
       setPos(index, true);
