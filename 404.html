@@ -13,13 +13,13 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 24px;
-      padding: 0 clamp(16px, 6vw, 96px); background: #fff; color: #171717;
+      padding: 0 16px; background: #fff; color: #171717;   /* 다른 화면과 같은 양옆 16px */
       font-family: "Figtree", "Noto Sans KR", system-ui, sans-serif; font-weight: 300; -webkit-font-smoothing: antialiased; }
     :lang(ja) body { font-family: "Figtree", "Noto Sans JP", system-ui, sans-serif; }
     img { display: block; width: 168px; height: auto; }
     .code { margin: 0; font-weight: 500; font-size: clamp(96px, 20vw, 200px); line-height: .85; letter-spacing: -.06em; }
     p { margin: 0; color: #555; }
-    a.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: #222; color: #fff;
+    a.btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #171717; color: #fff;
       text-decoration: none; font-size: 13px; font-weight: 300; letter-spacing: .1em; }
   </style>
 </head>

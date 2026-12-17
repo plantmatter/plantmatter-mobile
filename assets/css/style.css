@@ -498,7 +498,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .res__actions .btn-line { width: 100%; }
 
 /* ---------- 계정: 로그인 · 회원가입 · 비밀번호 찾기 · 마이페이지 (/account/) ---------- */
-.acct { min-height: 70svh; padding: calc(var(--gnb-h) + 36px) var(--side) 64px; }
+.acct { min-height: 70svh; padding: calc(var(--gnb-h) + 22px) var(--side) 64px; }   /* 제목 높이 = 목록 · 공지 · 결제와 같게 22px (예전 36px · 사장님 지시 2026-12-18) */
 .acct__loading { padding: 60px 0; text-align: center; font-size: 11px; letter-spacing: .14em; color: var(--muted); }
 .auth__title { margin: 0 0 28px; font-size: 24px; font-weight: 300; line-height: 1.3; letter-spacing: .02em; text-align: center; }
 .auth__text { margin: -10px 0 24px; font-size: 14px; line-height: 1.8; color: var(--mid); text-align: center; }
@@ -1248,7 +1248,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 @media (max-width: 640px) { .adm-cx { grid-template-columns: minmax(0, 1fr); } }
 
 /* 주문 조회: 탬버린즈 비회원 주문조회 형식 (사장님 지시 2026-12-10) — 위에 '비회원 주문 조회' 제목만(로그인 탭 없음) · 설명 없이 · 입력 44 · 버튼 48 (입력 글씨 16px: 아이폰 확대 방지) */
-.legal.olk { padding-top: calc(var(--gnb-h) + 28px); }
+.legal.olk { padding-top: calc(var(--gnb-h) + 22px); }   /* 제목 높이 같게 (예전 28px) */
 .olk-tabs { display: grid; grid-template-columns: 1fr; max-width: 392px; margin: 0 auto 36px; }
 .olk-tabs__tab { display: flex; align-items: center; justify-content: center; height: 48px; margin: 0; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 300; line-height: 1.3; letter-spacing: .02em; color: var(--muted); text-align: center; }
 .olk-tabs__tab.is-on { border-bottom-color: var(--text); font-weight: 500; color: var(--text); }
@@ -1382,7 +1382,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .adu-inq__form textarea:focus { outline: none; border-color: var(--text); }
 
 /* 1:1 문의: 로그인 · 주문 조회처럼 가운데 (사장님 지시 2026-12-10) — 제목 · 설명 가운데 */
-.legal.inq { padding-top: calc(var(--gnb-h) + 28px); }
+.legal.inq { padding-top: calc(var(--gnb-h) + 22px); }
 .inq .legal__title { margin: 0 auto; font-size: 24px; font-weight: 300; line-height: 1.3; letter-spacing: .02em; text-align: center; }
 .inq .inq__lead { margin: 10px auto 6px; text-align: center; }
 .inq .inq__guest { margin: 0 auto 24px; text-align: center; }
@@ -1587,3 +1587,24 @@ body:not(.page-adm) .agree.is-invalid { border-top-color: #b3261e; border-bottom
 
 /* 일본어 화면 속 한국어 글(약관 · 안내 · 행사 소개 · 사업자 정보 등 · layout.js 가 lang="ko" 를 붙임)은 한국어처럼 어절 단위로 줄바꿈 — 맨 아래에 두어 위의 일본어용 word-break: normal 보다 앞섬 */
 :root:lang(ja) [lang="ko"] { word-break: keep-all; line-break: auto; }
+
+/* 네모로 남았던 작은 표시도 둥글게 — 행사 '예정 · 진행 중 · 종료' · '동일 개체 배송' (사장님 지시 2026-12-18 · 수정 대안 ④) */
+.ev-state { border-radius: 999px; padding: 1px 9px; }
+.pd__exact span { border-radius: 999px; padding-left: 10px; padding-right: 10px; }
+/* 개인정보처리방침 표(처리 항목 · 국외 이전): 옆으로 밀지 않고 한눈에 — 줄마다 '구분' 아래에 항목 이름 + 내용을 차례로 (사장님 지시 2026-12-18)
+   privacy/index.html 의 .legal__scroll.is-stack · 칸마다 data-th = 그 칸의 제목 */
+.legal__scroll.is-stack { margin: 8px 0 12px; padding: 0; overflow: visible; }
+.legal__body .is-stack .legal__t { display: block; min-width: 0; border-top: 1px solid var(--text); }
+.legal__body .is-stack :is(colgroup, thead) { display: none; }
+.legal__body .is-stack :is(tbody, tr, td) { display: block; width: auto; }
+.legal__body .is-stack tr { padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+.legal__body .is-stack td { padding: 0; border: 0; text-align: left; }
+.legal__body .is-stack td:first-child { margin-bottom: 8px; font-weight: 500; color: var(--text); }
+.legal__body .is-stack td + td { margin-top: 8px; }
+.legal__body .is-stack td + td::before { content: attr(data-th); display: block; margin-bottom: 1px; font-size: 11px; letter-spacing: .02em; color: var(--muted); }
+/* 비밀번호 조건 글씨: 너무 옅어 읽히는 회색으로 (PC 와 같게 · 조건을 채우면 검정은 그대로) */
+.pw-rules { color: var(--muted); }
+/* 행사 화면 [목록]: 공지사항 화면과 같은 버튼 (events.js .ev__foot.ntc-doc__foot) · 아래 여백은 예전 그대로 */
+.ev__foot { margin: 24px 0 32px; }
+
+.legal__body .is-stack tbody tr:last-child td { border-bottom: 0; }
