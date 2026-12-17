@@ -591,6 +591,7 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
 .ords__empty { padding: 56px 0 8px; }
 .ords__empty p { margin: 0 0 24px; font-size: 14px; }
 .ords__empty .btn-buy { width: 100%; border-radius: 999px; }   /* '쇼핑하러 가기' — 목록 분류 탭처럼 둥글게 (사장님 지시 2026-12-17) */
+.my-main :is(.btn-buy, .btn-line, .ord__cancel), .ocx :is(.btn-buy, .btn-line) { border-radius: 999px; }   /* 마이페이지 안 모든 칸(회원 정보 · 주소록 · 비밀번호 · 적립금 · 주문 · 관리자 칸)과 그 창(주문 취소 · 회원 탈퇴)의 버튼 = 둥글게 — 왼쪽 메뉴는 그대로 (사장님 지시 2026-12-17) */
 /* 모바일 주문 카드 + 진행 막대 (결제 완료 › 배송 중 › 배송 완료) */
 .ords__cards { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--text); }
 .ord { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
