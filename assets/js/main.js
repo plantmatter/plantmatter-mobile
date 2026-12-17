@@ -157,7 +157,7 @@
     if (open) input.focus({ preventScroll: true });   // 누르는 순간 바로 (아이폰 키보드), 화면은 흔들리지 않게
     else { input.value = ''; showResults(''); input.blur(); }
   };
-  searchOpen.addEventListener('click', () => { setMenu(null); renderBrowse(); setSearch(true); });
+  searchOpen.addEventListener('click', () => { setMenu(null); renderBrowse(); setSearch(true); if (!popular) loadPopular().then(renderBrowse); });   // 추천 카테고리 순서는 검색 창을 처음 열 때 읽음
   search.querySelector('[data-search-close]').addEventListener('click', () => setSearch(false));
   /* 등록된 식물(products.js) 중 이름(한·영·일)이나 학명이 맞는 것을 입력하는 동안 바로 보여줌.
      띄어쓰기·따옴표는 무시 ('무룽라야' → 무룽 라야) */
@@ -171,14 +171,49 @@
       [p.id, ...Object.values(p.name || {}), (p.sci || []).join(' '), (p.sciName || []).join(' '), p.sub || '', p.code || '', ...Object.values(p.origin || {})].some((v) => norm(v).includes(nq)));
   };
   /* 검색어가 없을 때 아래에 보이는 것 (사장님 지시 2026-12-18 · 모바일 전반 정리 ③)
-     분류 바로가기 = PLANT · PRODUCT · COLLAB 하위 분류 (layout.js 목록 — 관리자에서 바꾸면 따라 바뀜)
+     추천 카테고리 = 방문자 많은 카테고리 순으로 5개 (사장님 지시 2026-12-18 · 처음엔 모든 분류)
+       순서: Supabase popular_categories (supabase/web41 — 최근 30일 상품 페이지 방문자를 상품의 카테고리별로 · 순서만 받음)
+       방문 기록이 없는 카테고리는 판매 중인 상품이 많은 순으로 채움 · 상품이 하나도 없는 카테고리는 뺌 · 받은 순서는 1시간 기억 (sessionStorage)
+       카테고리 = PLANT 분류 · COLLAB 협업사 · PRODUCT 제품군 (layout.js 목록 — 관리자에서 바꾸면 따라 바뀜 · 상품의 묶음은 shop.js groupOf 와 같은 순서)
      새롭게 입고된 식물 = 최근 올린 식물 3개 (판매 중인 것 먼저 · products.js 가 최근 순으로 줌) */
   const browseEl = search.querySelector('[data-search-browse]');
+  const POP_N = 5;
+  const POP_KEY = 'pm-popcats';
+  const SB_KEY = 'sb_publishable_qJhjHRcc95Ew7bYRs3Qt4A_N0nQw9hu';   // 공개 키 (auth.js · products.js 와 같음). 시크릿 키는 절대 넣지 말 것
+  let popular = null;   // [{ kind, id }] 방문자 많은 순
+  let popLoading = null;
+  const loadPopular = () => {
+    if (popLoading) return popLoading;
+    try {
+      const c = JSON.parse(sessionStorage.getItem(POP_KEY) || 'null');
+      if (c && Array.isArray(c.rows) && Date.now() - c.t < 3600e3) { popular = c.rows; return (popLoading = Promise.resolve()); }
+    } catch (e) { /* 저장소를 못 쓰면 새로 읽음 */ }
+    popLoading = fetch('https://qssrtzvipwvxcfszxomo.supabase.co/rest/v1/rpc/popular_categories', {
+      method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json' }, body: '{}',
+    }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((rows) => {
+      popular = Array.isArray(rows) ? rows.filter((x) => x && x.kind && x.id) : [];
+      try { sessionStorage.setItem(POP_KEY, JSON.stringify({ t: Date.now(), rows: popular })); } catch (e) { /* 없음 */ }
+    });
+    return popLoading;
+  };
+  const popularCats = (S) => {
+    const prods = window.PM_PRODUCTS || [];
+    const GROUPS = [
+      ['plant', '/plant/', window.PM_CATEGORIES, (p, id) => p.category === id],
+      ['collab', '/collaboration/', window.PM_COLLABS, (p, id) => !p.category && p.collab === id],
+      ['product', '/products/', window.PM_PRODUCT_LINES, (p, id) => !p.category && !p.collab && p.line === id],
+    ];
+    const cands = GROUPS.flatMap(([kind, base, list, has]) => (list || []).map((c) => {
+      const mine = prods.filter((p) => has(p, c.id));
+      return { kind, id: c.id, name: c.name, href: `${base}?c=${encodeURIComponent(c.id)}`, n: mine.length, sale: S ? mine.filter(S.onSale).length : mine.length };
+    })).filter((c) => c.n > 0);
+    const rank = (c) => { const i = (popular || []).findIndex((r) => r.kind === c.kind && r.id === c.id); return i < 0 ? 1e9 : i; };
+    return cands.sort((a, b) => rank(a) - rank(b) || b.sale - a.sale || b.n - a.n).slice(0, POP_N);
+  };
   const renderBrowse = () => {
     if (!browseEl) return;
     const S = window.PM_SHOP;
-    const chips = [['/plant/', window.PM_CATEGORIES], ['/products/', window.PM_PRODUCT_LINES], ['/collaboration/', window.PM_COLLABS]]
-      .flatMap(([base, list]) => (list || []).map((c) => `<a class="pill" href="${base}?c=${encodeURIComponent(c.id)}">${escHtml(c.name)}</a>`));
+    const chips = popularCats(S).map((c) => `<a class="pill" href="${c.href}">${escHtml(c.name)}</a>`);
     const plants = (window.PM_PRODUCTS || []).filter((p) => p.category && (!S || S.category(p.category)))
       .sort((a, b) => (Date.parse(b.created) || 0) - (Date.parse(a.created) || 0));
     const fresh = [...(S ? plants.filter(S.onSale) : []), ...plants].filter((p, i, all) => all.indexOf(p) === i).slice(0, 3);
