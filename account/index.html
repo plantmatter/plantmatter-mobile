@@ -57,11 +57,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://qssrtzvipwvxcfszxomo.supabase.co" crossorigin>   <!-- 제품 목록(Supabase)을 빨리 읽도록 미리 연결 -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,700&family=Noto+Sans+KR:wght@300;700&family=Noto+Sans+JP:wght@300;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261218post1">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261218myb1">
 </head>
 <body class="page-sub page-acct">
   <!-- 상단 바 · PLANT 메뉴 (공통: assets/js/layout.js) -->
-  <script src="/assets/js/layout.js?v=20261218post1"></script>
+  <script src="/assets/js/layout.js?v=20261218myb1"></script>
   <script>PM_LAYOUT.top()</script>
 
   <!-- ───────── 로그인 · 마이페이지 (assets/js/account.js · auth.js) ───────── -->
@@ -123,7 +123,6 @@
           <a class="my-nav__a" href="#info" data-my-go="info" data-i18n="accInfo">회원 정보</a>
           <a class="my-nav__a" href="#address" data-my-go="address" data-i18n="myAddrBook">주소록</a>
           <a class="my-nav__a" href="#password" data-my-go="password" data-i18n="pwChange">비밀번호 변경</a>
-          <button class="my-nav__a" type="button" data-logout data-i18n="logout">로그아웃</button>
         </div>
         <div class="my-nav__group">
           <p class="my-nav__h" data-i18n="myCs">고객센터</p>
@@ -137,6 +136,8 @@
           <a class="my-nav__a" href="#sales" data-my-go="sales" data-i18n="myAdminSales">주문 관리</a>
           <a class="my-nav__a" href="/admin/" data-i18n="myAdminPages">페이지 관리</a>
         </div>
+        <!-- 로그아웃은 맨 아래 작은 글씨 (시안 B · 사장님 지시 2026-12-18) -->
+        <button class="my-nav__out" type="button" data-logout data-i18n="logout">로그아웃</button>
       </nav>
 
       <div class="my-main">
@@ -146,7 +147,7 @@
              주문 목록: PC 는 표, 모바일은 카드 + 진행 막대 · 취소 버튼 — assets/js/account.js 가 그림 -->
         <section class="ords my-panel" data-my-panel="orders" aria-labelledby="ords-title">
           <h2 class="my__ptitle" id="ords-title" data-i18n="ordersTitle">주문 및 배송</h2>
-          <div class="ord-board" data-ord-board role="group" aria-label="주문 상태" data-i18n-attr="aria-label: ordFilter"></div>
+          <div class="my-tabs" data-ord-board role="group" aria-label="주문 상태" data-i18n-attr="aria-label: ordFilter"></div>
           <p class="ords__msg" data-ord-msg data-i18n="loading">불러오는 중</p>
           <div class="ords__bar" data-ord-bar hidden></div>
           <div class="ords__list" data-ord-list hidden></div>
@@ -172,26 +173,23 @@
         <section class="my-panel is-wide pts" data-my-panel="points" data-points hidden>
           <h2 class="my__ptitle" data-i18n="ptsTitle">적립금</h2>
           <div class="my__pad">
-            <!-- 탬버린즈 적립금 화면 참고 (사장님 지시 2026-12-18): 현황 · 이용 내역(전체 · 적립 · 사용) · 사용기준 및 사용기한 -->
-            <h3 class="pts__h" data-i18n="ptsStatus">적립금 현황</h3>
-            <dl class="pts__sum">
-              <div class="pts__bal"><dt data-i18n="ptsBalance">현재 적립금</dt><dd data-pts-balance>–</dd></div>
-              <div><dt data-i18n="ptsUsed">사용한 적립금</dt><dd data-pts-used>–</dd></div>
-              <div><dt data-i18n="ptsPending">적립 예정</dt><dd data-pts-pending>–</dd></div>
-            </dl>
-            <div class="pts__head">
-              <h3 class="pts__h" data-i18n="ptsHistory">적립금 이용 내역</h3>
-              <select class="pts__filter" data-pts-filter aria-label="적립금 이용 내역 보기" data-i18n-attr="aria-label: ptsHistory">
-                <option value="all" data-i18n="ptsAll">전체</option>
-                <option value="plus" data-i18n="ptsPlus">적립</option>
-                <option value="minus" data-i18n="ptsMinus">사용</option>
-              </select>
+            <!-- 시안 B (여백형 · 사장님 지시 2026-12-18): 큰 숫자 현재 적립금 + 사용한 적립금 · 적립 예정 한 줄 → [전체 · 적립 · 사용] → 이용 내역 → 사용기준(눌러서 펼침) -->
+            <div class="ptsb">
+              <p class="ptsb__label" data-i18n="ptsBalance">현재 적립금</p>
+              <p class="ptsb__bal" data-pts-balance>–</p>
+              <p class="ptsb__sub"><span data-i18n="ptsUsed">사용한 적립금</span> <span data-pts-used>–</span><i aria-hidden="true">·</i><span data-i18n="ptsPending">적립 예정</span> <span data-pts-pending>–</span></p>
+            </div>
+            <h3 class="sr-only" data-i18n="ptsHistory">적립금 이용 내역</h3>
+            <div class="my-tabs" data-pts-filter role="group" aria-label="적립금 이용 내역" data-i18n-attr="aria-label: ptsHistory">
+              <button class="my-tab" type="button" data-pts-f="all" aria-pressed="true" data-i18n="ptsAll">전체</button>
+              <button class="my-tab" type="button" data-pts-f="plus" aria-pressed="false" data-i18n="ptsPlus">적립</button>
+              <button class="my-tab" type="button" data-pts-f="minus" aria-pressed="false" data-i18n="ptsMinus">사용</button>
             </div>
             <table class="pts__table">
-              <thead><tr><th scope="col" data-i18n="ptsDate">적용일자</th><th scope="col" data-i18n="ptsWhat">내용</th><th scope="col" data-i18n="ptsAmount">적립금</th></tr></thead>
               <tbody data-pts-list></tbody>
             </table>
-            <h3 class="pts__h" data-i18n="ptsRules">적립금 사용기준 및 사용기한</h3>
+            <details class="pts__more">
+            <summary><span data-i18n="ptsRules">적립금 사용기준 및 사용기한</span><svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></summary>
             <ul class="pts__rules">
               <li data-i18n="ptsRule1">적립금은 PLANT MATTER 온라인몰(PC · 모바일)에서 1원 단위로 현금처럼 사용하실 수 있습니다.</li>
               <li data-i18n="ptsRule2">배송이 완료되면 상품 금액(배송비 · 적립금 사용분 제외)의 1%가 적립됩니다. 비회원 주문은 적립되지 않습니다.</li>
@@ -203,6 +201,7 @@
             <table class="pts__rates">
               <tbody><tr><th scope="row" data-i18n="ptsRateKind">결제</th><td>1%</td><td data-i18n="ptsRateNote">기본 적립률 · 배송 완료 시 적립</td></tr></tbody>
             </table>
+            </details>
           </div>
         </section>
 
@@ -335,17 +334,17 @@
   <!-- 하단 · 검색 · 언어 창 (공통: assets/js/layout.js) -->
   <script>PM_LAYOUT.bottom()</script>
 
-  <script src="/assets/js/i18n.js?v=20261218post1" defer></script>
-  <script src="/assets/js/main.js?v=20261218post1" defer></script>
-  <script src="/assets/js/products.js?v=20261218post1" defer></script>
-  <script src="/assets/js/shop.js?v=20261218post1" defer></script>
-  <script src="/assets/js/cart.js?v=20261218post1" defer></script>
-  <script src="/assets/js/form.js?v=20261218post1" defer></script>
-  <script src="/assets/js/postcode.js?v=20261218post1" defer></script>
+  <script src="/assets/js/i18n.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/main.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/products.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/shop.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/cart.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/form.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/postcode.js?v=20261218myb1" defer></script>
   <script src="/assets/vendor/supabase-2.118.0.js" defer></script>
-  <script src="/assets/js/auth.js?v=20261218post1" defer></script>
-  <script src="/assets/js/account.js?v=20261218post1" defer></script>
-  <script src="/assets/js/admin-users.js?v=20261218post1" defer></script>
-  <script src="/assets/js/admin-orders.js?v=20261218post1" defer></script>
+  <script src="/assets/js/auth.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/account.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/admin-users.js?v=20261218myb1" defer></script>
+  <script src="/assets/js/admin-orders.js?v=20261218myb1" defer></script>
 </body>
 </html>

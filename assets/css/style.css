@@ -547,11 +547,11 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .my .my-in { opacity: 0; transform: translateX(calc(var(--my-dir, 1) * 28px)); transition: none; }
 .my-nav__title { margin: 0; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; }   /* = .ct__title · .list__title */
 .my__hello { margin-top: 8px; font-size: 13px; color: var(--mid); }
-.my-nav__group { margin-top: 34px; }
-.my-nav__h { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--text); font-size: 13px; font-weight: 500; letter-spacing: .02em; }
-.my-nav__a { position: relative; display: block; width: 100%; padding: 16px 24px 16px 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 15px; font-weight: 300; letter-spacing: .02em; color: var(--text); }
-.my-nav__a::after { content: ""; position: absolute; right: 4px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1px solid var(--mid); border-right: 1px solid var(--mid); transform: rotate(45deg); }
-button.my-nav__a::after { display: none; }   /* 로그아웃 */
+/* 첫 화면 메뉴 = 시안 B (여백형 · 사장님 지시 2026-12-18): 묶음 이름은 작은 회색 글씨 · 메뉴는 글씨만 (선 · 화살표 없음) · 로그아웃은 맨 아래 작은 글씨 */
+.my-nav__group { margin-top: 30px; }
+.my-nav__h { margin: 0 0 2px; font-size: 11px; font-weight: 400; letter-spacing: .06em; color: var(--muted); }
+.my-nav__a { display: block; width: 100%; padding: 8px 0; border: 0; background: none; cursor: pointer; text-align: left; font-family: inherit; font-size: 15.5px; font-weight: 300; letter-spacing: .02em; color: var(--text); }
+.my-nav__out { margin: 34px 0 0; padding: 6px 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 300; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .my-back { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 4px 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 300; letter-spacing: .02em; color: var(--mid); }
 .my-back svg { width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; }
 .my__ptitle { margin: 0 0 22px; font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: .02em; }
@@ -561,27 +561,19 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
 .my__pad > .btn-line { width: 100%; }
 .my__empty { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 /* 마이페이지 · 주문내역/배송현황 (account.js) — 배송 현황 표(단계별 건수 · 누르면 그 단계만) · 주문 목록(PC 표 / 모바일 카드) · 비었을 때 '쇼핑하러 가기' */
-.ord-board { display: flex; align-items: center; border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); }
-.ord-board__cell { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; border: 0; background: none; cursor: pointer; font-family: inherit; color: var(--text); }
-.ord-board__n { font-weight: 300; line-height: 1; letter-spacing: .02em; }
-.ord-board__label { color: var(--mid); letter-spacing: .03em; white-space: nowrap; }
-.ord-board__cell.is-zero .ord-board__n { color: #c8c8c8; }
-.ord-board__cell:hover .ord-board__label { color: var(--text); }
-.ord-board__cell.is-active .ord-board__label { color: var(--text); font-weight: 400; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.ord-board__track { position: relative; display: block; width: 100%; height: 7px; }   /* 점 · 선 (화살표 대신) */
-.ord-board__track::before { content: ""; position: absolute; top: 3px; left: 0; right: 0; height: 1px; background: #e2e2e2; }
-.ord-board__cell:first-child .ord-board__track::before { left: 50%; }
-.ord-board__cell:last-child .ord-board__track::before { right: 50%; }
-.ord-board__track i { position: absolute; top: 0; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--text); }
-.ord-board__cell.is-zero .ord-board__track i { background: #d6d6d6; }
+/* 탭 (시안 B): 주문 및 배송 [전체 · 진행 중인 주문 · 지난 주문] · 적립금 [전체 · 적립 · 사용] — 고른 탭만 진한 글씨 + 밑줄 */
+.my-tabs { display: flex; gap: 18px; margin: 0 0 4px; border-bottom: 1px solid #ececea; overflow-x: auto; scrollbar-width: none; }
+.my-tabs::-webkit-scrollbar { display: none; }
+.my-tab { flex: none; padding: 0 0 10px; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 300; letter-spacing: .02em; white-space: nowrap; color: var(--muted); }
+.my-tab[aria-pressed="true"] { color: var(--text); font-weight: 400; box-shadow: inset 0 -1.5px 0 var(--text); }
 .ords__msg { text-align: center; font-size: 14px; color: var(--muted); }
 .ords__bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .ords__count { margin: 0; color: var(--mid); }
 .ords__count b { font-weight: 500; color: var(--text); }
 .ords__links { display: flex; gap: 16px; margin: 0; }
 .ords__links button { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--mid); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.ords > .my__ptitle { margin-bottom: 16px; }   /* 제목 바로 아래 배송 현황 표 */
-.ords__none { margin: 0; text-align: center; color: var(--muted); border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); }
+.ords > .my__ptitle { margin-bottom: 18px; }   /* 제목 바로 아래 탭 */
+.ords__none { margin: 0; text-align: center; color: var(--muted); }
 .ords__empty { text-align: center; }
 .ords__empty p { color: var(--text); }
 .ord__img { flex: none; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #f4f4f2; }
@@ -593,46 +585,40 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
 .ord__st.is-canceled { color: var(--muted); }
 .ord__receipt { color: var(--mid); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .ord__track { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }   /* 마이페이지 › 배송 조회 (택배사 사이트) */
-.ord-board__cell { padding: 20px 0 16px; }
-.ord-board__n { font-size: 24px; }
-.ord-board__label { font-size: 11px; }
 .ords__msg { margin: 40px 0; }
 .ords__bar { margin: 26px 0 10px; font-size: 12px; }
 .ords__bar--sub { margin-top: 44px; }   /* 진행 중인 주문 아래 '지난 주문' 묶음 — 넉넉히 띄워 따로 보이게 */
 .ords__links button { font-size: 12px; }
-.ords__none { padding: 36px 0; font-size: 13px; }
+.ords__none { padding: 48px 0; font-size: 13px; }
 .ords__empty { padding: 56px 0 8px; }
 .ords__empty p { margin: 0 0 24px; font-size: 14px; }
 .ords__empty .btn-buy { width: 100%; border-radius: 999px; }   /* '쇼핑하러 가기' — 목록 분류 탭처럼 둥글게 (사장님 지시 2026-12-17) */
 .my-main :is(.btn-buy, .btn-line, .ord__cancel), .ocx :is(.btn-buy, .btn-line) { border-radius: 999px; }   /* 마이페이지 안 모든 칸(회원 정보 · 주소록 · 비밀번호 · 적립금 · 주문 · 관리자 칸)과 그 창(주문 취소 · 회원 탈퇴)의 버튼 = 둥글게 — 왼쪽 메뉴는 그대로 (사장님 지시 2026-12-17) */
-/* 주문 및 배송 — 모바일: PC 표를 줄인 모양 (시안 A · 사장님 지시 2026-12-18 · account.js mobileHtml)
-   칸 제목 '상품 정보 · 수량 · 상품 금액' · 주문마다 윗줄(주문일자 · 주문번호 · 상태) → 상품 줄 → 아랫줄(결제 금액 · 버튼)
-   날짜 · 금액 · 상태는 한 줄로 고정 (줄바꿈 없음) · 상품 이름만 길면 다음 줄로 */
-.ordm__head, .ordm__row { display: grid; grid-template-columns: minmax(0, 1fr) 34px 78px; }
-.ordm__head { border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); font-size: 11px; font-weight: 500; letter-spacing: .02em; }
-.ordm__head span { padding: 10px 0; text-align: center; white-space: nowrap; }
-.ordm__head span:first-child { text-align: left; }
-.ordm__head span:last-child { text-align: right; }
-.ordm__ord { padding: 0 0 14px; border-bottom: 1px solid #c9c9c7; }   /* 주문과 주문 사이: 진한 선 (한 주문 안 상품 사이는 옅은 선) */
-.ordm__top { display: flex; align-items: baseline; gap: 8px; padding: 14px 0 4px; }
-.ordm__date { flex: none; font-size: 13px; font-weight: 400; white-space: nowrap; }
-.ordm__no { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10.5px; color: var(--muted); }
-.ordm__top .ord__test { flex: none; padding: 0 5px; font-size: 9.5px; line-height: 1.6; }
-.ordm__top .ord__st { flex: none; margin-left: auto; font-size: 13px; font-weight: 400; white-space: nowrap; }
-.ordm__notes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; margin: 0 0 2px; }
-.ordm__notes .ord__note { margin: 0; }
-.ordm__row { align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0ee; }
-.ordm__item { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.ordm__item .ord__img { width: 42px; }
-.ordm__item .ord__name { min-width: 0; font-size: 12.5px; line-height: 1.45; }
-.ordm__q { text-align: center; font-size: 12px; }
-.ordm__p { text-align: right; font-size: 12px; white-space: nowrap; }
-.ordm__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; font-size: 12px; color: var(--mid); }
-.ordm__sum b { font-weight: 500; color: var(--text); white-space: nowrap; }
-.ordm__sum small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }   /* 배송비 · 적립금 사용 */
-.ordm__act { display: flex; flex: none; align-items: center; gap: 12px; }
-.ordm__act .ord__receipt { font-size: 11px; white-space: nowrap; }
-.ordm__info { margin: 8px 0 0; font-size: 11px; line-height: 1.6; color: var(--mid); }   /* 입금 계좌 · 택배사 · 송장번호 · 배송 조회 */
+/* 주문 및 배송 — 모바일 시안 B (여백형 · 사장님 지시 2026-12-18 · account.js mobileHtml)
+   주문마다 윗줄(주문일자 · 주문번호 · 상태) → 상품(사진 · 이름 · 수량 · 금액) → 결제 금액 · 영수증 · 취소 → 입금 계좌 · 배송 정보 · 주문 사이만 옅은 선 */
+.ordb__ord { padding: 18px 0 16px; border-bottom: 1px solid #f0f0ee; }
+.ordb__top { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.ordb__date { flex: none; white-space: nowrap; }
+.ordb__no { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #9a9a9a; }
+.ordb__top .ord__test { flex: none; padding: 0 5px; font-size: 9.5px; line-height: 1.6; }
+.ordb__top .ord__st { flex: none; margin-left: auto; white-space: nowrap; font-size: 12.5px; font-weight: 400; }
+.ordb__top .ord__st.is-paid, .ordb__top .ord__st.is-shipped { color: #5f7d52; }   /* 진행 중 = 초록 (NEW 표시와 같은 색) · 입금 대기 = 주황 · 배송 완료 = 회색 */
+.ordb__top .ord__st.is-delivered { color: var(--mid); }
+.ordb__notes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; }
+.ordb__notes .ord__note { margin: 0; }
+.ordb__it { display: flex; gap: 14px; margin-top: 12px; }
+.ordb__it .ord__img { width: 60px; aspect-ratio: 1; }
+.ordb__txt { display: grid; align-content: start; min-width: 0; }
+.ordb__txt .ord__name { margin: 0 0 2px; font-size: 14px; line-height: 1.45; }
+.ordb__txt small { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.ordb__txt .ordb__pr { color: var(--text); }
+.ordb__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 13px; }
+.ordb__sum { white-space: nowrap; }
+.ordb__sum small { display: block; margin-top: 1px; font-size: 11px; color: var(--muted); white-space: normal; }   /* 배송비 · 적립금 사용 */
+.ordb__act { display: flex; flex: none; align-items: center; gap: 12px; }
+.ordb__act .ord__receipt { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; white-space: nowrap; text-decoration: none; }
+.ordb__act .ord__receipt::after { content: ""; width: 5px; height: 5px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.ordb__info { margin: 10px 0 0; font-size: 11.5px; line-height: 1.6; color: var(--mid); }   /* 입금 계좌 · 택배사 · 송장번호 · 배송 조회 */
 
 /* 주문 취소 (마이페이지 · assets/js/account.js) — 상태 아래 작은 안내, 주문 아랫줄 버튼, 가운데 창 */
 .ord__note { display: block; margin-top: 2px; font-size: 11px; line-height: 1.5; color: var(--muted); }
@@ -776,31 +762,35 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
   .adu-col:nth-child(odd):not(.is-today) .adu-col__x { visibility: hidden; }
 }
 /* 적립금 (마이페이지 · account.js loadPoints · supabase/web26) — 위: 보유 · 적립 예정 / 아래: 내역 (날짜 · 내용 · +금액) */
-/* 마이페이지 › 적립금 — 탬버린즈 적립금 화면 참고 (사장님 지시 2026-12-18 · account.js loadPoints): 현황 · 이용 내역 · 사용기준 */
-.pts__h { margin: 0 0 20px; font-size: 15px; font-weight: 500; line-height: 1.4; letter-spacing: .02em; }
-.pts__sum { margin: 0 0 48px; border-top: 1px solid var(--text); }
-.pts__sum > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
-.pts__sum dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pts__sum .pts__bal dt, .pts__sum .pts__bal dd { font-weight: 500; }
-.pts__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; }
-.pts__head .pts__h { margin: 0; }
-.pts__filter { flex: none; padding: 4px 16px 4px 4px; border: 0; border-radius: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23171717' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right center / 10px 6px; -webkit-appearance: none; appearance: none; cursor: pointer; font-family: inherit; font-size: 12px; color: var(--text); }
-.pts__table { width: 100%; margin: 0 0 48px; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
-.pts__table th { padding: 14px 6px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 400; text-align: center; }
-.pts__table td { padding: 14px 6px; border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
-.pts__table th:nth-child(2) { width: 40%; }
-.pts__date { color: var(--mid); font-variant-numeric: tabular-nums; }
-.pts__what small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); word-break: break-all; }
-.pts__amt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 마이페이지 › 적립금 — 모바일 시안 B (여백형 · 사장님 지시 2026-12-18 · account/index.html · account.js loadPoints)
+   큰 숫자 현재 적립금 + '사용한 적립금 · 적립 예정' 한 줄 → [전체 · 적립 · 사용] 탭 → 이용 내역(내용 · 날짜 / 오른쪽 금액) → 사용기준(눌러서 펼침) */
+.ptsb { margin: 4px 0 30px; }
+.ptsb__label { margin: 0; font-size: 12px; color: var(--muted); }
+.ptsb__bal { margin: 2px 0 6px; font-size: 34px; font-weight: 300; line-height: 1.2; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.ptsb__sub { margin: 0; font-size: 12.5px; color: var(--mid); }
+.ptsb__sub i { margin: 0 8px; font-style: normal; color: #bbb; }
+.pts__table { display: block; width: 100%; margin: 0; font-size: 14px; }
+.pts__table tbody { display: block; }
+.pts__table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 16px 0; border-bottom: 1px solid #f0f0ee; }
+.pts__table td { padding: 0; border: 0; text-align: left; }
+.pts__what { grid-column: 1; grid-row: 1; line-height: 1.5; }
+.pts__what small { margin-left: 6px; font-size: 11px; color: #9a9a9a; word-break: break-all; }   /* 주문번호 · 사유 */
+.pts__date { grid-column: 1; grid-row: 2; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pts__amt { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pts__amt.is-minus { color: var(--muted); }
-.pts__table .pts__none td { padding: 40px 0; font-size: 12px; color: var(--muted); }
-.pts__rules { margin: 0 0 32px; padding: 0; list-style: none; font-size: 12px; line-height: 1.8; color: var(--mid); }
+.pts__table tr.pts__none { display: block; border: 0; }
+.pts__table .pts__none td { display: block; padding: 40px 0; text-align: center; font-size: 13px; color: var(--muted); }
+.pts__more { margin: 22px 0 0; }
+.pts__more summary { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; list-style: none; font-size: 12.5px; color: var(--mid); }
+.pts__more summary::-webkit-details-marker { display: none; }
+.pts__more summary svg { width: 6px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.2; transition: transform .25s var(--ease); }
+.pts__more[open] summary svg { transform: rotate(90deg); }
+.pts__rules { margin: 14px 0 18px; padding: 0; list-style: none; font-size: 12px; line-height: 1.8; color: var(--mid); }
 .pts__rules li { position: relative; margin: 0 0 4px; padding-left: 12px; }
 .pts__rules li::before { content: ""; position: absolute; left: 0; top: .8em; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.pts__rates { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); font-size: 13px; }
-.pts__rates th, .pts__rates td { padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
-.pts__rates th { width: 25%; font-weight: 500; }
-.pts__rates td:nth-child(2) { width: 25%; }
+.pts__rates { border-collapse: collapse; font-size: 12px; color: var(--mid); }
+.pts__rates th, .pts__rates td { padding: 0 14px 0 0; text-align: left; font-weight: 400; }
+.pts__rates th { color: var(--text); }
 .my-info__list { margin: 0 0 40px; font-size: 14px; line-height: 1.7; }
 .my-info__list > div { display: flex; gap: 6px; padding: 4px 0; }
 .my-info__list dt { flex: none; color: var(--mid); }
