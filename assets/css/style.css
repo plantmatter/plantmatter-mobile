@@ -1557,7 +1557,7 @@ body:not(.page-adm) .agree.is-invalid { border-top-color: #b3261e; border-bottom
 .foot__bizd[open] > summary::after { margin-top: 3px; transform: rotate(-135deg); }
 .foot__bizd .foot__biz { padding-top: 8px; }
 .foot__bar { margin-top: 16px; }
-/* 검색 화면: 닫기 = ☰ 메뉴와 같은 X · 검색어가 없을 때 분류 바로가기 + 새로 들어온 식물 3개 (main.js renderBrowse · 모바일 전반 정리 ③) */
+/* 검색 화면: 닫기 = ☰ 메뉴와 같은 X · 검색어가 없을 때 분류 바로가기 + 새롭게 입고된 식물 3개 (main.js renderBrowse · 모바일 전반 정리 ③) */
 .search__close.icon-btn { margin-right: -9px; padding: 0; letter-spacing: 0; }
 .search__browse { max-height: calc(100svh - 200px - env(safe-area-inset-top)); margin-top: 4px; padding-bottom: 24px; overflow-y: auto; }
 .search__h { margin: 0 0 12px; font-size: 11px; letter-spacing: .16em; color: var(--muted); }

@@ -172,7 +172,7 @@
   };
   /* 검색어가 없을 때 아래에 보이는 것 (사장님 지시 2026-12-18 · 모바일 전반 정리 ③)
      분류 바로가기 = PLANT · PRODUCT · COLLAB 하위 분류 (layout.js 목록 — 관리자에서 바꾸면 따라 바뀜)
-     새로 들어온 식물 = 최근 올린 식물 3개 (판매 중인 것 먼저 · products.js 가 최근 순으로 줌) */
+     새롭게 입고된 식물 = 최근 올린 식물 3개 (판매 중인 것 먼저 · products.js 가 최근 순으로 줌) */
   const browseEl = search.querySelector('[data-search-browse]');
   const renderBrowse = () => {
     if (!browseEl) return;

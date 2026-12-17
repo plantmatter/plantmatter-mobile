@@ -362,7 +362,7 @@ ${NAV_LIST}
     </form>
     <p class="search__msg" aria-live="polite"></p>
     <ul class="search__results"></ul>
-    <div class="search__browse" data-search-browse></div>   <!-- 검색어가 없을 때: 분류 바로가기 · 새로 들어온 식물 (main.js · 사장님 지시 2026-12-18) -->
+    <div class="search__browse" data-search-browse></div>   <!-- 검색어가 없을 때: 분류 바로가기 · 새롭게 입고된 식물 (main.js · 사장님 지시 2026-12-18) -->
   </div>
 
   <!-- ───────── 언어 설정 (오른쪽에서 열리는 창) ───────── -->
