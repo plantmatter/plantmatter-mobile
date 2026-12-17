@@ -903,6 +903,7 @@ button.my-nav__a::after { display: none; }   /* 로그아웃 */
 .ship-badge { display: inline-block; padding: 0 10px; border-radius: 999px; background: #f0f0ef; color: var(--muted); font-size: 11px; line-height: 20px; white-space: nowrap; }
 /* 제품 상세: 화면 아래 고정 줄에 [장바구니에 담기] [구매하기] 나란히 · 주문/결제: 여러 개 담았을 때 */
 .pd__cta { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.pd__cta :is(.btn-buy, .btn-line) { border-radius: 999px; }   /* 상품 화면 아래 고정 막대의 [장바구니에 담기] · [구매하기] · 품절 · 재입고 알림 신청 = 완전히 둥글게 (사장님 지시 2026-12-17) */
 .btn-buy--line { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
 .btn-buy--line:active { background: #f2f2f2; }
 .co-item + .co-item { margin-top: 14px; }
