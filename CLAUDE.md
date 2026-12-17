@@ -207,3 +207,8 @@
 
 - 한 장이 머무는 시간은 PC · 모바일 모두 6초 (main.js `SLIDE_INTERVAL = 6000`).
 - **사진이 옆으로 넘어가는 움직임만 모바일이 빠르게**: 0.75초 (PC 1.1초) — style.css `.slides__track` transition (사장님 지시 2026-12-17 · 영상으로 확인)
+
+## 주소 찾기 (카카오 우편번호 서비스)
+
+- assets/js/postcode.js (두 저장소 같은 파일) — 스크립트 주소는 **카카오 공식 가이드(postcode.map.kakao.com/guide) 그대로 `t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js`** · `kakao.Postcode` (예전 `daum.Postcode` 도 받음)
+  예전 t1.daumcdn.net 은 종료 예정 안내가 떠서 바꿈 (사장님 지시 2026-12-18) · 주소가 또 바뀌면 가이드의 기본 사용법 코드를 보고 SRC 한 줄만 고침
