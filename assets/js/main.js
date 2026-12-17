@@ -248,7 +248,7 @@
   };
 
   /* ---------- 홈 사진 슬라이드 (자동으로 넘어감) ---------- */
-  const SLIDE_INTERVAL = 6000;   /* 한 장이 머무는 시간 (밀리초) */
+  const SLIDE_INTERVAL = 5000;   /* 한 장이 머무는 시간 (밀리초) · 모바일은 PC(6000)보다 조금 빠르게 (사장님 지시 2026-12) */
   const hero = document.querySelector('.hero');
   /* 홈: 상단 바는 영상 위에 투명하게 얹히고, 영상을 지나 내리면 흰 바탕 (style.css .gnb.is-solid) */
   if (hero && gnb) {

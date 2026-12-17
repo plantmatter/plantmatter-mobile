@@ -171,3 +171,7 @@
 
 - 상단 로고 = layout.js `WORDMARK` (받은 PNG 를 따라 그린 SVG · 글자색 currentColor 라 어두운 첫 화면에서 흰색) · 화면 너비는 예전 그대로 (style.css `--logo-w` PC 200px · 모바일 148px, `aspect-ratio: 8016 / 640`)
 - 같은 로고로 바꾼 곳: 404 화면 `assets/img/wordmark.png` · 공유 미리보기 `og-logo.png` · 파비콘 `favicon-32/48.png`(로고의 P) — 바꾸면 주소 끝 `?v=` 를 올릴 것 (파비콘 · 공유 이미지는 브라우저 · SNS 가 오래 기억함)
+
+## 홈 사진 슬라이드 속도 (사장님 지시 2026-12)
+
+- 모바일은 한 장에 5초 (main.js `SLIDE_INTERVAL = 5000`) · PC 는 6초 그대로 — 모바일이 조금 더 빠르게 넘어감.
