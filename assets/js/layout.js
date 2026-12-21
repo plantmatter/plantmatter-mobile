@@ -240,8 +240,9 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
         <button class="icon-btn" type="button" data-search-open aria-label="검색" data-i18n-attr="aria-label: search" aria-controls="search" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
         </button>
-        <button class="icon-btn" type="button" data-nav-open aria-label="주요 메뉴" data-i18n-attr="aria-label: menu" aria-controls="site-nav" aria-expanded="false">
+        <button class="icon-btn icon-acct" type="button" data-nav-open aria-label="주요 메뉴" data-i18n-attr="aria-label: menu" aria-controls="site-nav" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>
+          <span class="alert-badge" data-rs-badge hidden></span>   <!-- 안 본 재입고 알림 수 — 모바일은 상단에 사람 아이콘이 없어 ☰ 위 (shop.js rsBadge · 사장님 지시 2026-12-22) -->
         </button>
       </div>
     </div>
@@ -331,7 +332,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
 ${NAV_LIST}
     </ul>
     <ul class="nav__extra">
-      <li><a href="/account/" data-i18n="${signedIn ? 'myPage' : 'login'}">${signedIn ? '마이페이지' : '로그인'}</a></li>
+      <li><a href="/account/" data-i18n="${signedIn ? 'myPage' : 'login'}">${signedIn ? '마이페이지' : '로그인'}</a><span class="nav-badge" data-rs-badge hidden></span></li>
       <li><a href="${ordersHref()}" data-orders-link data-i18n="footOrders">주문 조회</a></li>
       <li><button type="button" data-lang-open aria-controls="lang-drawer" aria-expanded="false" data-i18n="langTitle">언어 설정</button></li>
       ${BIZ.instagram ? '<li><a href="https://www.instagram.com/' + encodeURIComponent(BIZ.instagram) + '/" target="_blank" rel="noopener" data-i18n="footInstagram">인스타그램</a></li>' : ''}
