@@ -250,6 +250,13 @@
 - 한 장이 머무는 시간은 PC · 모바일 모두 6초 (main.js `SLIDE_INTERVAL = 6000`).
 - **사진이 옆으로 넘어가는 움직임만 모바일이 빠르게**: 0.75초 (PC 1.1초) — style.css `.slides__track` transition (사장님 지시 2026-12-17 · 영상으로 확인)
 
+## 로그인 정보 저장 (사장님 지시 2026-12-22 · 시안 C '저장된 계정')
+
+- 로그인 칸 비밀번호 아래 **'○ 이 기기에 로그인 정보 저장'** (처음엔 꺼짐) + 오른쪽 '비밀번호 찾기' — 체크하고 로그인하면 이 기기에 **이메일만** 기억 (localStorage `pm-login-id`) · 체크를 끄고 로그인하면 지움 · 탈퇴하면 지움
+  다시 오면 이메일 칸 대신 **'저장된 계정' 한 줄**(가린 이메일 plan***@… + [다른 계정으로 로그인]) · 이메일 칸은 숨긴 채 값을 넣어 둠 (브라우저가 그 계정 비밀번호를 채움) — account.js `applySaved` · `savedId` · `maskId` · style.css `.auth__saved` · `.auth__keep`
+- **비밀번호는 사이트가 저장하지 않음** — 브라우저 비밀번호 저장(Chrome · Safari 키체인)에 맡김: 이메일 칸 `autocomplete="username"` · 로그인 뒤 Chrome 은 `storeCredential`(PasswordCredential)로 저장 창 · Safari 는 스스로 물음
+- 로그인 상태는 예전처럼 늘 유지 (로그아웃은 마이페이지) · 개인정보처리방침 '브라우저 저장소' 문장에 저장된 이메일 추가 (서버로 보내지 않음)
+
 ## 주소 찾기 (카카오 우편번호 서비스)
 
 - assets/js/postcode.js (두 저장소 같은 파일) — 스크립트 주소는 **카카오 공식 가이드(postcode.map.kakao.com/guide) 그대로 `t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js`** · `kakao.Postcode` (예전 `daum.Postcode` 도 받음)
