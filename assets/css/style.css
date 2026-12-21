@@ -1425,6 +1425,8 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .list__tools .list__count { order: -1; margin: 0; padding: 0; }
 .list__sale { margin: 0; gap: 7px; font-size: 11px; letter-spacing: .04em; color: var(--mid); white-space: nowrap; }
 .list__sale .check__box { width: 14px; height: 14px; border-radius: 50%; }   /* 네모 → 동그라미 (사장님 지시 2026-12-21) */
+.list__sale .check__box { position: relative; top: -2px; }   /* 동그라미를 글씨 높이 가운데로 (한글 · 일본어 글자는 줄 가운데보다 조금 위 · 사장님 지시 2026-12-22) */
+:root:lang(en) .list__sale .check__box { top: 0px; }   /* 영어 글자는 줄 가운데보다 조금 아래 */
 .list__sale input:checked + .check__box::after { width: 7px; height: 4px; }
 
 /* ---------- 제품 상세 · 재입고 알림 (사장님 지시 2026-12-14 · product.js · 품절 상품: 아래 고정 줄에 [품절] [재입고 알림 신청]) ---------- */
@@ -1754,3 +1756,7 @@ body:not(.page-adm) .agree.is-invalid { border-top-color: #b3261e; border-bottom
 .alert-badge[hidden] { display: none; }
 .nav-badge { display: inline-grid; place-items: center; min-width: 16px; height: 16px; margin-left: 6px; padding: 0 4px; border-radius: 8px; background: var(--sold); color: #fff; font-size: 10px; font-weight: 500; line-height: 1; vertical-align: 1px; }
 .nav-badge[hidden] { display: none; }
+
+/* 관리자: 재고 0 ⇔ 품절 자동으로 바뀐 칸을 잠깐 노랗게 (admin.js syncStock · 사장님 지시 2026-12-22) */
+@keyframes admAuto { 0%, 35% { background-color: #fbefc2; } 100% { background-color: transparent; } }
+.adm-auto { animation: admAuto 1.6s var(--ease); }
