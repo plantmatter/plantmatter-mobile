@@ -1412,7 +1412,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .list__tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 0; padding: 0 var(--side); }
 .list__tools .list__count { order: -1; margin: 0; padding: 0; }
 .list__sale { margin: 0; gap: 7px; font-size: 11px; letter-spacing: .04em; color: var(--mid); white-space: nowrap; }
-.list__sale .check__box { width: 14px; height: 14px; }
+.list__sale .check__box { width: 14px; height: 14px; border-radius: 50%; }   /* 네모 → 동그라미 (사장님 지시 2026-12-21) */
 .list__sale input:checked + .check__box::after { width: 7px; height: 4px; }
 
 /* ---------- 제품 상세 · 재입고 알림 (사장님 지시 2026-12-14 · product.js · 품절 상품: 아래 고정 줄에 [품절] [재입고 알림 신청]) ---------- */
