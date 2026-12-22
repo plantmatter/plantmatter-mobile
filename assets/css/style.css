@@ -158,6 +158,11 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .foot__bi.is-wrap { white-space: normal; }
 .foot__biz a { color: inherit; }
 .foot__check { margin-left: 3px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.foot__escrow { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 10px; line-height: 1.7; color: var(--mid); overflow-wrap: anywhere; }   /* 구매안전서비스 — 사업자 정보를 접어도 늘 보임 (layout.js ESCROW · 2026-12-23) */
+.foot__escrow p { margin: 0; }
+.foot__escrow-mark { flex: none; display: block; line-height: 0; }
+.foot__escrow-mark img { display: block; width: 28px; height: 28px; }
+.foot__escrow-t { font-weight: 500; }
 .foot__bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px;
   font-size: 10px; letter-spacing: .16em; color: var(--muted);
