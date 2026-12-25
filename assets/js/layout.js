@@ -122,6 +122,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   window.PM_MAIN_TALL = false;  // 상품 상세 첫 사진(대표) 틀 — 모바일: 1:1 (사장님 지시 2026-12 · 3:4 대표 사진은 가운데를 잘라 보임 · product.js)
   window.PM_FIXED_TITLE = false; // 목록 제목 = 고른 분류 이름 (ALL · Tropical Plant …) — 메뉴 이름(PLANT)으로 바꿨다가 사장님 지시로 되돌림 (2026-12-18) · true 면 메뉴 이름 그대로 (plant.js · group.js · events.js)
   window.PM_CONTACT_TITLE = true; // CONTACT 제목 = 'CONTACT' 그대로 · 고른 탭(Customer Support · B2B · COLLAB)은 아래 탭으로 — 모바일 (사장님 지시 2026-12-18 · contact.js) · PC 는 false (탭 이름)
+  window.PM_HC_LIST = true;      // CONTACT › Customer Support 첫 화면 = 시안 A '주제 목록 → 질문' (사장님 지시 2026-12-25 · help.js) — 모바일 · PC 는 false (왼쪽 주제 · 오른쪽 질문)
   window.PM_CRUMB_TOP = true;    // 상품 · 행사 화면 위치 표시(HOME / PLANT / …)를 이름 위 작은 한 줄로 — 모바일 (사장님 지시 2026-12-18 · product.js · events.js) · PC 는 false (맨 아래)
   window.PM_VENUE_LINK = true;  // 행사 정보 '장소' — 모바일: '지도 보기' 대신 장소 글자 자체가 지도 링크 (사장님 지시 2026-12 · events.js) · PC 는 false(지도 보기)
 

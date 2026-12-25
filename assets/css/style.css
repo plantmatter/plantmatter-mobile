@@ -1938,6 +1938,40 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .inqv__text.is-answer { padding: 16px 18px; }
 .inqv__ask { margin-top: 28px; }
 .inq-done [data-hc-to-hist] { margin-left: 6px; }
+/* 모바일 고객센터 = 시안 A '주제 목록 → 질문' (사장님 지시 2026-12-25 '모바일에서 보면 조금 지저분해' · layout.js PM_HC_LIST · help.js)
+   첫 화면 = 제목 · 회색 칸 한 줄(회원 내 문의 내역 · 비회원 주문 조회) · 주제 여섯 줄 › · [1:1 문의하기] · 고객센터 두 줄 / 주제 화면 = ‹ 도움말 · 주제 이름 · 질문 · [주제 1:1 문의하기] */
+.hc.is-list .hc__links, .hc.is-list .hc__views { display: none; }
+.hc.is-list:is(.is-topic, .is-hist) :is(.hc__head, .hc__me) { display: none; }
+.hc__me { margin: 22px 0 0; }
+.hc__me-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 16px 18px; border: 0; border-radius: 14px; background: #f5f5f3; font: inherit; font-size: 15px; color: var(--text); text-align: left; cursor: pointer; }
+.hc__me-l { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hc__me-wait { flex: none; font-size: 13px; color: #b3561b; white-space: nowrap; }
+.hc__chev { flex: none; width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.hc.is-list .hc__body { margin-top: 30px; }
+.hc.is-list.is-topic .hc__body { margin-top: 0; }   /* 주제 화면 = ‹ 도움말 이 제목 자리(내 문의 내역 화면과 같은 높이) */
+.hc.is-list .hc__nav { flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0; overflow: visible; border-top: 1px solid #efefef; border-bottom: 0; }
+.hc.is-list .hc__tab { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 17px 0; border-bottom: 1px solid #efefef; font-size: 16px; color: var(--text); white-space: normal; box-shadow: none; }
+.hc.is-list .hc__tab .hc__chev { color: #9a9a9a; }
+.hc.is-list:not(.is-topic) .hc__pane, .hc.is-list.is-topic :is(.hc__nav, .hc__askall) { display: none; }
+.hc__askall { margin: 36px 0 0; }
+.hc__askall .btn-buy, .hc.is-list .hc__ask .btn-buy { width: 100%; height: 52px; padding: 0 20px; border-radius: 999px; font-size: 15px; }
+.hc.is-list .hc__contact { display: block; margin-top: 26px; font-size: 13px; line-height: 1.9; }
+.hc.is-list .hc__tel { display: block; }
+.hc.is-list .hc__hours::before { content: none; }
+.hc__top { margin: 0 0 18px; }
+.hc__home { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 4px 0; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 300; letter-spacing: .02em; color: var(--mid); }
+.hc__home svg { width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+.hc__tt { margin: 0; font-size: 20px; font-weight: 400; line-height: 1.4; letter-spacing: -.01em; outline: none; }
+.hc.is-list .hc__qs { border-top: 1px solid #efefef; }
+.hc.is-list .hc-q { border-color: #efefef; }
+.hc.is-list .hc-q__q, .hc.is-list .hc__qs .hc-q:first-child .hc-q__q { padding: 16px 0; font-size: 15px; }
+.hc.is-list .hc-q__a { margin-top: -4px; }
+.hc.is-list .hc__ask { display: block; margin-top: 32px; }
+.hc.is-list .hc__ask-q { display: block; margin-bottom: 12px; }
+.hc.is-list .hc__ask-long { display: inline; }
+.hc.is-list .hc__ask-short { display: none; }
+.ct .hc.is-list .inq-hist { margin-top: 0; }
+.inq-hist:has(.inqv.is-detail) .hc__top--hist { display: none; }
 
 /* ── 결제를 막아 둔 때 '지금은 결제할 수 없습니다' (사장님 지시 2026-12-23 · shop.js config.payOpen false · checkout.js · cart.js) ── */
 .co__closed, .cart__closed { background: #f4f4f2; border-radius: 14px; color: var(--mid); line-height: 1.7; }
