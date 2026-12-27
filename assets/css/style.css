@@ -21,7 +21,7 @@
   --line: #e8e8e8;
   --bg: #fff;
 
-  --font: "Figtree", "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font: "Figtree", "Noto Sans KR", "Noto Sans JP", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;   /* Noto Sans KR 에 없는 한자(鵺 등)는 같은 굵기의 Noto Sans JP 로 — 없으면 시스템 글꼴로 굵게 보였음 (호마로메나 sp. ‘鵺羽’ · 2026-12-27) */
   --side: 16px;
   --max: 600px;                  /* PC에서 강제로 열었을 때 가운데 폭 */
   --gnb-h: calc(58px + env(safe-area-inset-top));   /* 상단 바 한 줄 (로고 + 아이콘) */
