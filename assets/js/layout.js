@@ -119,7 +119,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   window.PM_CATEGORIES = CATEGORIES;
   window.PM_GALLERY = 'slide';   // 상품 상세 사진 보기 방식 — 모바일: 상품 사진을 옆으로 넘김 (3초마다 저절로 · 점) (product.js) · 'stack' 세로 / 'slide' 옆으로
   window.PM_ORIGIN_MAP = false;  // 상품 화면 원산지 지도 모양 — 모바일: 안 보임 (사장님 지시 2026-12-18 · product.js) · PC 는 true
-  window.PM_MAIN_TALL = false;  // 상품 상세 첫 사진(대표) 틀 — 모바일: 1:1 (사장님 지시 2026-12 · 3:4 대표 사진은 가운데를 잘라 보임 · product.js)
+  window.PM_MAIN_TALL = true;   // 상품 상세 사진 틀 — 모바일: 모두 3:4 (사장님 지시 2026-12-28 · 시안 A · 정사각 사진은 양옆을 잘라 채움 · 자르는 위치는 주소 끝 #x · product.js) · 예전(2026-12-08)엔 false = 모두 1:1
   window.PM_FIXED_TITLE = false; // 목록 제목 = 고른 분류 이름 (ALL · Tropical Plant …) — 메뉴 이름(PLANT)으로 바꿨다가 사장님 지시로 되돌림 (2026-12-18) · true 면 메뉴 이름 그대로 (plant.js · group.js · events.js)
   window.PM_CONTACT_TITLE = true; // CONTACT 제목 = 'CONTACT' 그대로 · 고른 탭(Customer Support · B2B · COLLAB)은 아래 탭으로 — 모바일 (사장님 지시 2026-12-18 · contact.js) · PC 는 false (탭 이름)
   window.PM_HC_LIST = true;      // CONTACT › Customer Support 첫 화면 = 시안 A '주제 목록 → 질문' (사장님 지시 2026-12-25 · help.js) — 모바일 · PC 는 false (왼쪽 주제 · 오른쪽 질문)

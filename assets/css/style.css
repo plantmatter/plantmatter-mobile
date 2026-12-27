@@ -294,9 +294,10 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .pd-gal__track > .pd__img { flex: 0 0 100%; width: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .pd__media.is-slide .pd__img.is-wide { aspect-ratio: 1 / 1; }
 .pd__media.is-slide .pd__img.is-wide img { object-fit: contain; }
-.pd__media.is-slide.is-tall .pd__img { aspect-ratio: 3 / 4; }   /* 대표가 3:4 인 사이트(MAIN_TALL)에서 넘길 때 높이가 안 바뀌게 모두 3:4 틀 (지금 모바일은 모두 1:1 이라 안 씀) */
+.pd__media.is-slide.is-tall .pd__img { aspect-ratio: 3 / 4; }   /* 모바일 상세 사진은 모두 3:4 틀 — 넘길 때 높이가 안 바뀜 (사장님 지시 2026-12-28 · 시안 A · layout.js PM_MAIN_TALL) */
 .pd__media.is-slide.is-tall .pd__img:not(.is-main) { background: #fff; }
-.pd__media.is-slide.is-tall .pd__img:not(.is-main) img { object-fit: contain; }   /* 1:1 · 가로 사진은 잘리지 않고 가로 가득 · 위아래는 흰 배경 (사진 배경과 이어짐) */
+.pd__media.is-slide.is-tall .pd__img:not(.is-main) img { object-fit: cover; }   /* 정사각 사진은 양옆을 잘라 틀을 채움 — 자르는 위치는 사진 주소 끝 #x (0 왼쪽 · 50 가운데 · 100 오른쪽 · product.js) */
+.pd__media.is-slide.is-tall .pd__img.is-wide img { object-fit: contain; }   /* 가로 사진(16:9 등)만 잘리지 않게 전체 · 위아래는 흰 배경 + 톤 (사진 배경과 이어짐) */
 .pd__img.is-tone { background: #fff; }   /* 가로 사진 위아래 여백도 흰색 + 톤 = 같은 회색 */
 .pd-gal__dots { display: flex; justify-content: center; padding-top: 6px; }   /* 사진 바로 아래 가운데 (사장님 지시 2026-12) */
 .pd-dot { position: relative; width: 18px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
