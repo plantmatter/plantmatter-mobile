@@ -342,6 +342,20 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 /* 개체 고르기 단추 (#1 · #2 · #3 — 탬버린즈 사이즈 단추처럼) */
 .pd-pick { margin-top: 20px; }
 .pd-sib + .pd-pick { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+/* 상품 화면 같은 속 줄 = 시안 B '한 줄 + 화살표' (사장님 지시 2026-12-29 · product.js setupSib) — 행사 회차 줄(.ev-sib)은 그대로 */
+.pd-sib__head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+.pd-sib__head .pd-sib__label { margin: 0; }
+.pd-sib__n { margin-left: 8px; font-size: 12px; color: var(--muted); }
+.pd-sib--row .pd-sib__list { scroll-snap-type: x mandatory; scroll-padding-left: 2px; overscroll-behavior-x: contain; }
+.pd-sib--row .pd-sib__list li { scroll-snap-align: start; }
+.pd-sib--row .pd-sib__item { width: auto; }
+.pd-sib--row .pd-sib__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip; }   /* 이름은 두 줄까지 */
+.pd-sib--row .pd-sib__list li { flex: 0 0 82px; }
+.pd-sib__arr { display: none; }   /* 모바일은 손으로 밀기 + 아래 위치 선 */
+.pd-sib__bar { position: relative; height: 1px; margin: 12px var(--side) 0 0; background: var(--line); }
+.pd-sib__bar[hidden] { display: none; }
+.pd-sib__bar i { position: absolute; top: -.5px; height: 2px; background: var(--text); }
+.pd-sib.is-over + .pd-pick { margin-top: 26px; padding-top: 0; border-top: 0; }   /* 위치 선이 구분선을 대신함 */
 .pd-pick__label { margin: 0 0 12px; font-size: 13px; color: var(--mid); }
 .pd-pick__list { display: flex; flex-wrap: wrap; gap: 8px; }
 .pd-pick__opt { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; height: 40px; padding: 0 16px; border: 1px solid #dcdcdc; border-radius: 999px; font-size: 13px; letter-spacing: .02em; color: var(--mid); transition: border-color .2s, color .2s; }
