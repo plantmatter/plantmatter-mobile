@@ -121,6 +121,7 @@ window.PM_TITLE_FOLLOW = function (headEl, barEl) {
   window.PM_ORIGIN_MAP = false;  // 상품 화면 원산지 지도 모양 — 모바일: 안 보임 (사장님 지시 2026-12-18 · product.js) · PC 는 true
   window.PM_MAIN_TALL = true;   // 상품 상세 사진 틀 — 모바일: 모두 3:4 (사장님 지시 2026-12-28 · 시안 A · 정사각 사진은 양옆을 잘라 채움 · 자르는 위치는 주소 끝 #x · product.js) · 예전(2026-12-08)엔 false = 모두 1:1
   window.PM_FIXED_TITLE = false; // 목록 제목 = 고른 분류 이름 (ALL · Tropical Plant …) — 메뉴 이름(PLANT)으로 바꿨다가 사장님 지시로 되돌림 (2026-12-18) · true 면 메뉴 이름 그대로 (plant.js · group.js · events.js)
+  window.PM_SORT_MERGE = true;   // PLANT 목록 정렬 — '판매 중인 상품만 보기' 체크를 정렬 목록 안으로 (시안 A-3 · 사장님 지시 2027-01-01 · plant.js) · PC 는 false (따로)
   window.PM_CONTACT_TITLE = true; // CONTACT 제목 = 'CONTACT' 그대로 · 고른 탭(Customer Support · B2B · COLLAB)은 아래 탭으로 — 모바일 (사장님 지시 2026-12-18 · contact.js) · PC 는 false (탭 이름)
   window.PM_HC_LIST = true;      // CONTACT › Customer Support 첫 화면 = 시안 A '주제 목록 → 질문' (사장님 지시 2026-12-25 · help.js) — 모바일 · PC 는 false (왼쪽 주제 · 오른쪽 질문)
   window.PM_CRUMB_TOP = true;    // 상품 · 행사 화면 위치 표시(HOME / PLANT / …)를 이름 위 작은 한 줄로 — 모바일 (사장님 지시 2026-12-18 · product.js · events.js) · PC 는 false (맨 아래)
