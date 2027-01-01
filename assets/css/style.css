@@ -797,6 +797,13 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .ptsb__bal { margin: 2px 0 6px; font-size: 34px; font-weight: 300; line-height: 1.2; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
 .ptsb__sub { margin: 0; font-size: 12.5px; color: var(--mid); }
 .ptsb__sub i { margin: 0 8px; font-style: normal; color: #bbb; }
+/* 적립 방법 = 시안 A 줄 목록형 (사장님 지시 2027-01-01) */
+.pts__howh { margin: 0 0 10px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.pts__how { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pts__how li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f0f0ee; font-size: 14px; line-height: 1.5; }
+.pts__how small { display: block; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.pts__how b { flex: none; font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.pts__hown { margin: 10px 0 34px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 .pts__table { display: block; width: 100%; margin: 0; font-size: 14px; }
 .pts__table tbody { display: block; }
 .pts__table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 16px 0; border-bottom: 1px solid #f0f0ee; }
@@ -816,9 +823,6 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .pts__rules { margin: 14px 0 18px; padding: 0; list-style: none; font-size: 12px; line-height: 1.8; color: var(--mid); }
 .pts__rules li { position: relative; margin: 0 0 4px; padding-left: 12px; }
 .pts__rules li::before { content: ""; position: absolute; left: 0; top: .8em; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.pts__rates { border-collapse: collapse; font-size: 12px; color: var(--mid); }
-.pts__rates th, .pts__rates td { padding: 0 14px 0 0; text-align: left; font-weight: 400; }
-.pts__rates th { color: var(--text); }
 .my-info__list { margin: 0 0 40px; font-size: 14px; line-height: 1.7; }
 .my-info__list > div { display: flex; gap: 6px; padding: 4px 0; }
 .my-info__list dt { flex: none; color: var(--mid); }
