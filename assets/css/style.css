@@ -323,7 +323,9 @@ body:has(.hero) .gnb:not(.is-solid) { background: transparent; -webkit-backdrop-
 .sci-code { font-style: normal; letter-spacing: .03em; white-space: nowrap; }   /* 계통 코드 (예: LA0515-05) · 학명 뒤 */
 .pd__price { margin-top: 12px; font-size: 18px; letter-spacing: .01em; }
 .pd__exact { margin-top: 12px; font-size: 13px; line-height: 1.7; color: var(--mid); }
-.pd__exact span { display: inline-block; margin-right: 8px; padding: 2px 8px; border: 1px solid var(--text); font-size: 11px; letter-spacing: .06em; color: var(--text); }
+.pd__exact span { --h: 23px; --ink: .38em; display: inline-block; margin-right: 8px; padding: 0 calc(10px - .06em) 0 10px; border: 1px solid var(--text); border-radius: 999px; font-size: 11px; line-height: 0; letter-spacing: .06em; white-space: nowrap; color: var(--text); }   /* 글씨 높이 가운데 = 기준선에서 잰 글자 가운데(--ink · 체크 칸과 같은 방식)에 높이 --h 인 칸을 맞춤 — 줄 높이로 맞추면 한글이 위로 1.5px 뜸 (사장님 지시 2027-01-02) */
+.pd__exact span::before { content: ''; display: inline-block; height: var(--h); vertical-align: calc(var(--ink) - var(--h) / 2); }
+:root:lang(en) .pd__exact span { --ink: .29em; }   /* 영어: 소문자 · 아래로 내려오는 p 까지 본 가운데 */
 .pd__desc { margin-top: 20px; font-size: 14px; line-height: 1.85; color: var(--mid); white-space: pre-line; }
 /* 같은 속 식물 줄 (product.js · 예: 피커스) — 사진 · 이름, 지금 식물은 테두리, 많으면 옆으로 밀기 */
 .pd-sib { margin-top: 20px; margin-right: calc(var(--side) * -1); }
@@ -1614,7 +1616,6 @@ body:not(.page-adm) .agree.is-invalid { border-top-color: #b3261e; border-bottom
 
 /* 네모로 남았던 작은 표시도 둥글게 — 행사 '예정 · 진행 중 · 종료' · '동일 개체 배송' (사장님 지시 2026-12-18 · 수정 대안 ④) */
 .ev-state { border-radius: 999px; padding: 1px 9px; }
-.pd__exact span { border-radius: 999px; padding-left: 10px; padding-right: 10px; }
 /* 개인정보처리방침 표(처리 항목 · 국외 이전): 옆으로 밀지 않고 한눈에 — 줄마다 '구분' 아래에 항목 이름 + 내용을 차례로 (사장님 지시 2026-12-18)
    privacy/index.html 의 .legal__scroll.is-stack · 칸마다 data-th = 그 칸의 제목 */
 .legal__scroll.is-stack { margin: 8px 0 12px; padding: 0; overflow: visible; }
