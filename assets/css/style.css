@@ -802,7 +802,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .pts__how { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .pts__how li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f0f0ee; font-size: 14px; line-height: 1.5; }
 .pts__how small { display: block; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
-.pts__how b { flex: none; font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.pts__how b { flex: none; font-size: 16px; font-weight: 300; font-variant-numeric: tabular-nums; }   /* 한글 글꼴은 300 · 700 만 있어 400 이면 숫자만 진해 보임 */
 .pts__hown { margin: 10px 0 34px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 .pts__table { display: block; width: 100%; margin: 0; font-size: 14px; }
 .pts__table tbody { display: block; }
