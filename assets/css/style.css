@@ -2184,10 +2184,8 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .rv-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rv-ph b { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(23, 23, 23, .5); color: #fff; font-size: 14px; font-weight: 400; }
 .rv-nop { margin: 0; padding: 36px 0; border-bottom: 1px solid var(--line); font-size: 13px; text-align: center; color: var(--muted); }
+.rv-nop.is-none { padding: 56px 0; font-size: 14px; }
 .rv-more { margin: 0; padding-top: 26px; text-align: center; }
-.rv-none { margin: 0; line-height: 1.8; color: var(--muted); }
-.rv-none b { margin-right: 10px; font-weight: 400; color: var(--text); }
-.rv-none b span { margin-left: 4px; color: var(--muted); }
 /* 쓰기 창 */
 .rvw__p { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--text); border-bottom: 1px solid var(--line); }
 .rvw__p > span { flex: none; width: 48px; height: 64px; overflow: hidden; background: #f4f4f2; }
@@ -2257,9 +2255,5 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .rv-i { gap: 14px; padding: 20px 0; }
 .rv-x { font-size: 13.5px; }
 .rv-ph button { width: 72px; height: 96px; }
-.rv.is-none { padding: 34px var(--side) 38px; }
-.rv-none { font-size: 13.5px; }
-.rv-none > span + span { display: block; }
-.rv.is-none .rv-btn { margin-top: 16px; }
 .rv-list .rv-link, .rv-more .rv-link { padding: 6px 0; }
 .ordb__txt .rv-hid { color: var(--sold); }
