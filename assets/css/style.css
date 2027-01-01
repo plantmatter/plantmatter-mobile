@@ -635,7 +635,7 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .ordb__notes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 10px; }
 .ordb__notes .ord__note { margin: 0; }
 .ordb__it { display: flex; gap: 14px; margin-top: 12px; }
-.ordb__it .ord__img { width: 60px; aspect-ratio: 1; }
+.ordb__it .ord__img { align-self: flex-start; width: 60px; aspect-ratio: 1; }   /* 옆 글이 길어져도([리뷰 쓰기] 등) 사진은 1:1 그대로 */
 .ordb__txt { display: grid; align-content: start; min-width: 0; }
 .ordb__txt .ord__name { margin: 0 0 2px; font-size: 14px; line-height: 1.45; }
 .ordb__txt small { font-size: 12px; line-height: 1.55; color: var(--muted); }
