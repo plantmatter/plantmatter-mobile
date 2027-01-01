@@ -797,6 +797,13 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .ptsb__bal { margin: 2px 0 6px; font-size: 34px; font-weight: 300; line-height: 1.2; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
 .ptsb__sub { margin: 0; font-size: 12.5px; color: var(--mid); }
 .ptsb__sub i { margin: 0 8px; font-style: normal; color: #bbb; }
+/* 적립 방법 = 시안 A 줄 목록형 (사장님 지시 2027-01-01) */
+.pts__howh { margin: 0 0 10px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.pts__how { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pts__how li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f0f0ee; font-size: 14px; line-height: 1.5; }
+.pts__how small { display: block; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.pts__how b { flex: none; font-size: 16px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.pts__hown { margin: 10px 0 34px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
 .pts__table { display: block; width: 100%; margin: 0; font-size: 14px; }
 .pts__table tbody { display: block; }
 .pts__table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 16px 0; border-bottom: 1px solid #f0f0ee; }
@@ -816,9 +823,6 @@ input.qty__val, .cart-item__qty input.qty__val { font-size: 16px; }   /* 16px �
 .pts__rules { margin: 14px 0 18px; padding: 0; list-style: none; font-size: 12px; line-height: 1.8; color: var(--mid); }
 .pts__rules li { position: relative; margin: 0 0 4px; padding-left: 12px; }
 .pts__rules li::before { content: ""; position: absolute; left: 0; top: .8em; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.pts__rates { border-collapse: collapse; font-size: 12px; color: var(--mid); }
-.pts__rates th, .pts__rates td { padding: 0 14px 0 0; text-align: left; font-weight: 400; }
-.pts__rates th { color: var(--text); }
 .my-info__list { margin: 0 0 40px; font-size: 14px; line-height: 1.7; }
 .my-info__list > div { display: flex; gap: 6px; padding: 4px 0; }
 .my-info__list dt { flex: none; color: var(--mid); }
@@ -2176,10 +2180,8 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .rv-dist i { display: block; height: 3px; border-radius: 3px; background: #ececea; overflow: hidden; }
 .rv-dist i::after { content: ''; display: block; width: var(--w); height: 100%; border-radius: 3px; background: var(--text); }
 .rv-dist em { font-style: normal; text-align: right; }
-.rv-btn { display: inline-flex; align-items: center; justify-content: center; width: auto; margin: 0; padding: 0 28px; font-size: 14px; letter-spacing: .02em; }
-.rv-who { margin: 12px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
-/* 리뷰 적립금 = 시안 C '안내 칸형' (사장님 지시 2027-01-01) — 상품 화면 [리뷰 쓰기] 위 · 쓰기 창 사진 아래 (조건을 채우면 ✓ 초록) */
-.rv-pts { margin: 0 0 18px; padding: 16px 18px; border-radius: 12px; background: #f6f6f4; font-size: 13px; line-height: 1.6; }
+/* 리뷰 적립금 = 시안 C '안내 칸형' (사장님 지시 2027-01-01) — 상품 화면 운영 기준 위 · 쓰기 창 사진 아래 (조건을 채우면 ✓ 초록) */
+.rv-pts { margin: 0; padding: 16px 18px; border-radius: 12px; background: #f6f6f4; font-size: 13px; line-height: 1.6; }
 .rv-pts p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 3px 0; }
 .rv-pts .rv-pts__t { padding: 0 0 5px; font-size: 12px; color: var(--muted); }
 .rv-pts b { flex: none; font-weight: 400; }
@@ -2250,10 +2252,6 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .rvw .ocx__err { margin: -8px 0 14px; }
 .rvw__del { margin: 18px 0 0; text-align: center; }
 .rvw__del .rv-link { font-size: 12px; }
-.rvg { text-align: center; }
-.rvg .ocx__title { margin-bottom: 0; }
-.rvg__btns { display: grid; gap: 10px; margin-bottom: 18px; }
-.rvg__btns > * { display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; margin: 0; }
 /* 사진 크게 보기 */
 .rv-view { width: 100vw; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: none; }
 .rv-view[open] { display: grid; place-items: center; }
@@ -2268,9 +2266,12 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .rv-view__n { right: 10px; }
 .rv-view :is(.rv-view__p, .rv-view__n) svg { width: 10px; height: 18px; filter: drop-shadow(0 0 3px rgba(0, 0, 0, .6)); }
 .rv-view p { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font-size: 12px; letter-spacing: .08em; color: #fff; }
-/* 마이페이지 · 주문 조회의 [리뷰 쓰기] · 관리자 리뷰 칸 */
-.rv-item { display: block; margin-top: 6px; }
+/* 마이페이지 · 주문 조회의 둥근 [리뷰 쓰기] + '최대 500P' (시안 C '구매 목록 버튼형' · 사장님 지시 2027-01-01) · 쓴 뒤에는 밑줄 글씨 [내 리뷰] · 관리자 리뷰 칸 */
+.rv-item { display: block; margin-top: 9px; }
 .rv-item .rv-link { font-size: 12px; }
+.rv-go { display: inline-flex; align-items: center; height: 32px; margin-right: 10px; padding: 0 16px; border: 1px solid var(--text); border-radius: 999px; background: #fff; color: var(--text); font: inherit; font-size: 12px; line-height: 1; letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+@media (hover: hover) { .rv-go:hover { background: var(--text); color: #fff; } }
+.rv-item .rv-max { display: inline-block; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .rv-hid { margin-left: 8px; font-size: 11px; color: var(--sold); }
 .adu-rv .adm-ship__btns { margin-top: 14px; }
 .adu-rv dd .rv-st { margin-right: 4px; vertical-align: -1px; }
@@ -2282,7 +2283,6 @@ body:not(.page-adm) .select select { border-radius: 999px; padding-left: 22px; }
 .rv-h { font-size: 16px; }
 .rv-avg { margin: 16px 0; }
 .rv-dist { margin-bottom: 20px; }
-.rv-btn { width: 100%; height: 46px; }
 .rv-main { margin-top: 30px; }
 .rv-i { gap: 14px; padding: 20px 0; }
 .rv-x { font-size: 13.5px; }
